@@ -29,6 +29,12 @@
             <dd class="col-sm-10">@book.Genre</dd>
             <dt class="col-sm-2">Selection status</dt>
             <dd class="col-sm-10">@book.IsSelected</dd>
+            <dt class="col-sm-2">Recommended by</dt>
+            <dd class="col-sm-10">
+                @(book.RecommendedBy is null
+                    ? "Unknown"
+                    : $"{book.RecommendedBy.FirstName} {book.RecommendedBy.LastName}")
+            </dd>
         </dl>
         <div>
             <a href="@($"/books/edit?id={book.Id}")">Edit</a> |
@@ -46,7 +52,10 @@
     protected override async Task OnInitializedAsync()
     {
         using var context = DbFactory.CreateDbContext();
-        book = await context.Books.FirstOrDefaultAsync(b => b.Id == Id);
+        @* book = await context.Books.FirstOrDefaultAsync(b => b.Id == Id); *@
+        book = await context.Books
+            .Include(b => b.RecommendedBy)
+            .FirstOrDefaultAsync(b => b.Id == Id);
 
         if (book is null)
         {

@@ -80,6 +80,7 @@ else
     {
         using var context = DbFactory.CreateDbContext();
         context.Attach(Book!).State = EntityState.Modified;
+        context.Entry(Book!).Property(b => b.RecommendedByUserId).IsModified = false;
 
         try
         {

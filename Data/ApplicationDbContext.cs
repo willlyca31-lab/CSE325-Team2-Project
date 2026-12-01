@@ -36,5 +36,13 @@ public class ApplicationDbContext(
             .WithMany()
             .HasForeignKey(h => h.BookId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // Connects each book to the member who recommended it.
+        // If that member deletes their account, the book stays and the link is cleared.
+        modelBuilder.Entity<Book>()
+            .HasOne(b => b.RecommendedBy)
+            .WithMany()
+            .HasForeignKey(b => b.RecommendedByUserId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }
