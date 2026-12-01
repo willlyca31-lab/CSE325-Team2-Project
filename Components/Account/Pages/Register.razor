@@ -1,5 +1,4 @@
-﻿
-@page "/Account/Register"
+﻿@page "/Account/Register"
 
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.AspNetCore.Identity
@@ -18,14 +17,8 @@
 <div class="row">
     <div class="col-lg-6">
         <StatusMessage Message="@Message" />
-
-        <EditForm Model="Input"
-                  method="post"
-                  OnValidSubmit="RegisterUser"
-                  FormName="register">
-
+        <EditForm Model="Input" method="post" OnValidSubmit="RegisterUser" FormName="register">
             <DataAnnotationsValidator />
-
             <h2>Create a new account.</h2>
             <hr />            
 
@@ -101,48 +94,21 @@
     </div>
 
             <div class="form-floating mb-3">
-                <InputText @bind-Value="Input.Email"
-                           id="Input.Email"
-                           class="form-control"
-                           autocomplete="username"
-                           aria-required="true"
-                           placeholder="name@example.com" />
+                <InputText @bind-Value="Input.Email" id="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
                 <label for="Input.Email">Email</label>
-                <ValidationMessage For="() => Input.Email"
-                                   class="text-danger" />
+                <ValidationMessage For="() => Input.Email" class="text-danger" />
             </div>
-
-            @* Password field *@
             <div class="form-floating mb-3">
-                <InputText type="password"
-                           @bind-Value="Input.Password"
-                           id="Input.Password"
-                           class="form-control"
-                           autocomplete="new-password"
-                           aria-required="true"
-                           placeholder="password" />
+                <InputText type="password" @bind-Value="Input.Password" id="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
                 <label for="Input.Password">Password</label>
-                <ValidationMessage For="() => Input.Password"
-                                   class="text-danger" />
+                <ValidationMessage For="() => Input.Password" class="text-danger" />
             </div>
-
-            @* Confirm password field *@
             <div class="form-floating mb-3">
-                <InputText type="password"
-                           @bind-Value="Input.ConfirmPassword"
-                           id="Input.ConfirmPassword"
-                           class="form-control"
-                           autocomplete="new-password"
-                           aria-required="true"
-                           placeholder="password" />
+                <InputText type="password" @bind-Value="Input.ConfirmPassword" id="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
                 <label for="Input.ConfirmPassword">Confirm Password</label>
-                <ValidationMessage For="() => Input.ConfirmPassword"
-                                   class="text-danger" />
+                <ValidationMessage For="() => Input.ConfirmPassword" class="text-danger" />
             </div>
-
-            <button type="submit" class="w-100 btn btn-lg btn-primary">
-                Register
-            </button>
+            <button type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
         </EditForm>
     </div>
 </div>
@@ -156,13 +122,11 @@
 
     private string? Message => identityErrors is null ? null : $"Error: {string.Join(", ", identityErrors.Select(error => error.Description))}";
 
-    // Initializes the registration form.
     protected override void OnInitialized()
     {
         Input ??= new();
     }
 
-    // Creates the user account and sends the email confirmation link.
     public async Task RegisterUser(EditContext editContext)
     {
         var user = CreateUser();
@@ -202,40 +166,28 @@
         RedirectManager.RedirectTo("/");
     }
 
-    // Creates an ApplicationUser and saves the member's profile information.
     private ApplicationUser CreateUser()
     {
         try
         {
-            var user = Activator.CreateInstance<ApplicationUser>();
-
-            user.FullName = Input.FullName.Trim();
-            user.Address = Input.Address.Trim();
-
-            return user;
+            return Activator.CreateInstance<ApplicationUser>();
         }
         catch
         {
-            throw new InvalidOperationException(
-                $"Can't create an instance of '{nameof(ApplicationUser)}'. " +
-                $"Ensure that '{nameof(ApplicationUser)}' is not an abstract class " +
-                $"and has a parameterless constructor.");
+            throw new InvalidOperationException($"Can't create an instance of '{nameof(ApplicationUser)}'. " +
+                $"Ensure that '{nameof(ApplicationUser)}' is not an abstract class and has a parameterless constructor.");
         }
     }
 
-    // Gets the email store used by ASP.NET Core Identity.
     private IUserEmailStore<ApplicationUser> GetEmailStore()
     {
         if (!UserManager.SupportsUserEmail)
         {
-            throw new NotSupportedException(
-                "The default UI requires a user store with email support.");
+            throw new NotSupportedException("The default UI requires a user store with email support.");
         }
-
         return (IUserEmailStore<ApplicationUser>)UserStore;
     }
 
-    // Defines and validates all registration form fields.
     private sealed class InputModel
     {
         
@@ -273,10 +225,7 @@
         public string Email { get; set; } = "";
 
         [Required]
-        [StringLength(
-            100,
-            ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.",
-            MinimumLength = 6)]
+        [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
         [DataType(DataType.Password)]
         [Display(Name = "Password")]
         public string Password { get; set; } = "";

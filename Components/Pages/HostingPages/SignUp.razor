@@ -117,7 +117,7 @@ else
                 @foreach (var signup in hostingSignups)
                 {
                     <tr>
-                        <td>@signup.HostUser.FullName</td>
+                        <td>@signup.HostUser.FirstName @signup.HostUser.LastName</td>
                         <td>@signup.Book.Title</td>
                         <td>@signup.HostingDate.ToString("MMM dd, yyyy")</td>                        
                     </tr>

@@ -41,7 +41,7 @@ else
                 @foreach (var member in members)
                 {
                     <tr>
-                        <td>@member.FullName</td>
+                        <td>@member.FirstName @member.LastName</td>
                         <td>@member.Email</td>
                         <td>@(member.PhoneNumber ?? "—")</td>
                     </tr>

@@ -21,7 +21,8 @@ public class MembershipService
 
         return await db.Users
             .AsNoTracking()
-            .OrderBy(u => u.FullName) //Need to change to last name then first name after merge
+            .OrderBy(u => u.LastName)
+            .ThenBy(u => u.FirstName)
             .ToListAsync();
     }
 }
