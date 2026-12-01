@@ -134,12 +134,17 @@ namespace CSE325_Team2_Project.Migrations
                     b.Property<int?>("PublishYear")
                         .HasColumnType("integer");
 
+                    b.Property<string>("RecommendedByUserId")
+                        .HasColumnType("text");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("RecommendedByUserId");
 
                     b.ToTable("Books");
                 });
@@ -325,6 +330,16 @@ namespace CSE325_Team2_Project.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("CSE325_Team2_Project.Models.Book", b =>
+                {
+                    b.HasOne("CSE325_Team2_Project.Data.ApplicationUser", "RecommendedBy")
+                        .WithMany()
+                        .HasForeignKey("RecommendedByUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("RecommendedBy");
                 });
 
             modelBuilder.Entity("CSE325_Team2_Project.Models.HostingSignup", b =>

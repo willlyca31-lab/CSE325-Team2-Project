@@ -1,5 +1,6 @@
 
 using System.ComponentModel.DataAnnotations;
+using CSE325_Team2_Project.Data;
 
 namespace CSE325_Team2_Project.Models;
 
@@ -24,4 +25,8 @@ public class Book
     public string? Genre { get; set; }
 
     public bool IsSelected { get; set; }
+
+    // The member who recommended this book. Null if that member has deleted their account.
+    public string? RecommendedByUserId { get; set; }
+    public ApplicationUser? RecommendedBy { get; set; }
 }

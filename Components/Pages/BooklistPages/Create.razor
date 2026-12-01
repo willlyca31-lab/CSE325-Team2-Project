@@ -2,6 +2,8 @@
 @using Microsoft.EntityFrameworkCore
 @using CSE325_Team2_Project.Data
 @using CSE325_Team2_Project.Models
+@using System.Security.Claims
+@inject AuthenticationStateProvider AuthenticationStateProvider
 @inject IDbContextFactory<ApplicationDbContext> DbFactory
 @inject NavigationManager NavigationManager
 
@@ -54,6 +56,10 @@
 
     private async Task AddBook()
     {
+        // Record who recommended the book: the logged-in user.
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        Book.RecommendedByUserId = authState.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
         using var context = DbFactory.CreateDbContext();
         context.Books.Add(Book);
         await context.SaveChangesAsync();
