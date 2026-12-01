@@ -1,6 +1,6 @@
 ﻿<div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
-        <a class="navbar-brand" href="">CSE325-Team2-Project</a>
+        <a class="navbar-brand" href="">Novel Gatherings</a>
     </div>
 </div>
 
@@ -8,18 +8,40 @@
 
 <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
     <nav class="nav flex-column">
+
+        @* Main navigation *@
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
+                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span>
+                Home
             </NavLink>
         </div>
 
+        @* Books page *@
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="books">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Books
+                <span class="bi bi-book-fill" aria-hidden="true"></span>
+                Books
             </NavLink>
         </div>
 
+        @* Membership list page *@
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="memberships">
+                <span class="bi bi-people-fill" aria-hidden="true"></span>
+                Membership List
+            </NavLink>
+        </div>
+
+        @* Hosting sign-up page *@
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="hosting-signup">
+                <span class="bi bi-calendar-check-fill" aria-hidden="true"></span>
+                Hosting Sign Up
+            </NavLink>
+        </div>
+
+        @* Authentication navigation *@
         <AuthorizeView>
             <Authorized>
                 <div class="nav-item px-3">
@@ -27,17 +49,20 @@
                         <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> Profile
                     </NavLink>
                 </div>
+
                 <div class="nav-item px-3">
                     <form action="Account/Logout" method="post">
                         <AntiforgeryToken />
                         <input type="hidden" name="ReturnUrl" value="Account/Login" />
                         <button type="submit" class="nav-link">
-                            <span class="bi bi-arrow-bar-left-nav-menu" aria-hidden="true"></span> Logout
+                            <span class="bi bi-arrow-bar-left-nav-menu" aria-hidden="true"></span>
+                            Logout
                         </button>
                     </form>
                 </div>
             </Authorized>            
         </AuthorizeView>
+
     </nav>
 </div>
 

@@ -1,4 +1,6 @@
+
 using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 
 namespace CSE325_Team2_Project.Data;
 
