@@ -7,12 +7,7 @@ namespace CSE325_Team2_Project.Models;
 // Records a member's intention to host a book club meeting.
 public class HostingSignup
 {
-    public int Id { get; set; }
-
-    [Required]
-    public int ClubId { get; set; }
-
-    public Club Club { get; set; } = default!;
+    public int Id { get; set; }  
 
     [Required]
     public string HostUserId { get; set; } = string.Empty;
@@ -25,7 +20,7 @@ public class HostingSignup
     public Book Book { get; set; } = default!;
 
     [Required]
-    public DateTime HostingDate { get; set; }
+    public DateOnly HostingDate { get; set; }
 
     [StringLength(500)]
     public string? Notes { get; set; }

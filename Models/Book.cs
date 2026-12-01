@@ -24,7 +24,4 @@ public class Book
     public string? Genre { get; set; }
 
     public bool IsSelected { get; set; }
-
-    // Indicates whether a book is approved for hosting.
-    public bool IsApproved { get; set; } = false;
 }

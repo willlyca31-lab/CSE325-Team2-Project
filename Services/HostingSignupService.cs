@@ -16,73 +16,68 @@ public class HostingSignupService
         _factory = factory;
     }
 
-    // Retrieves books approved for hosting.
-    public async Task<List<Book>> GetApprovedBooksAsync()
+    // Retrieves books available for hosting.
+    public async Task<List<Book>> GetAvailableBooksAsync()
     {
         await using var db = await _factory.CreateDbContextAsync();
 
         return await db.Books
             .AsNoTracking()
-            .Where(b => b.IsApproved)
+            .Where(b => !b.IsSelected)
             .OrderBy(b => b.Title)
             .ToListAsync();
     }
 
-    // Retrieves all hosting registrations for a particular club.
-    public async Task<List<HostingSignup>> GetHostingSignupsAsync(int clubId)
+    // Retrieves all future hosting registrations (excludes past dates).    
+    public async Task<List<HostingSignup>> GetHostingSignupsAsync()
     {
         await using var db = await _factory.CreateDbContextAsync();
+
+        var today = DateOnly.FromDateTime(DateTime.Today);
 
         return await db.HostingSignups
             .AsNoTracking()
             .Include(h => h.Book)
             .Include(h => h.HostUser)
-            .Include(h => h.Club)
-            .Where(h => h.ClubId == clubId)
+            .Where(h => h.HostingDate >= today)
             .OrderBy(h => h.HostingDate)
             .ToListAsync();
     }
 
-    // Creates a hosting signup after validating membership and book approval.
+    // Creates a hosting signup after validating book availability and date.
     public async Task CreateHostingSignupAsync(HostingSignup signup)
     {
         await using var db = await _factory.CreateDbContextAsync();
 
-        bool isMember = await db.Memberships.AnyAsync(m =>
-            m.ClubId == signup.ClubId &&
-            m.UserId == signup.HostUserId &&
-            m.Status == "Active");
+        // Retrieve the selected book.
+        var book = await db.Books
+            .FirstOrDefaultAsync(b => b.Id == signup.BookId);
 
-        if (!isMember)
+        // Verify that the book exists.
+        if (book == null)
         {
             throw new InvalidOperationException(
-                "You must be an active club member to host a meeting.");
+                "The selected book does not exist.");
         }
 
-        bool bookApproved = await db.Books.AnyAsync(b =>
-            b.Id == signup.BookId && b.IsApproved);
-
-        if (!bookApproved)
+        // Verify that the book is available.
+        if (book.IsSelected)
         {
             throw new InvalidOperationException(
-                "The selected book has not been approved.");
+                "The selected book has already been selected for a meeting.");
         }
 
-        bool clubExists = await db.Clubs
-            .AnyAsync(c => c.Id == signup.ClubId);
-
-        if (!clubExists)
-        {
-            throw new InvalidOperationException(
-                "The selected book club does not exist.");
-        }
-
-        if (signup.HostingDate.Date < DateTime.Today)
+        // Verify that the hosting date is not in the past.
+        if (signup.HostingDate < DateOnly.FromDateTime(DateTime.Today))
         {
             throw new InvalidOperationException(
                 "The hosting date cannot be in the past.");
         }
 
+        // Mark the book as selected.
+        book.IsSelected = true;
+
+        // Add the hosting signup.
         db.HostingSignups.Add(signup);
 
         await db.SaveChangesAsync();
