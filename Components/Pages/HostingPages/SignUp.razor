@@ -1,8 +1,9 @@
 
-@page "/hosting-signup"
+@page "/hosting/signup"
 @attribute [Microsoft.AspNetCore.Authorization.Authorize]
 @rendermode InteractiveServer
 
+@using System.Globalization
 @using System.Security.Claims
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.AspNetCore.Components.Authorization
@@ -11,10 +12,22 @@
 
 @inject HostingSignupService HostingService
 @inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager Navigation
 
 <PageTitle>Hosting Sign Up</PageTitle>
 
-<h1>Hosting Sign Up</h1>
+<a href="/hosting" class="btn btn-secondary mb-3">
+    &larr; Back to Hosting Schedule
+</a>
+
+@if (canSignUp)
+{
+    <h1>Sign Up to Host - @monthStart.ToString("MMMM yyyy")</h1>
+}
+else
+{
+    <h1>Hosting Sign Up</h1>
+}
 
 <p>Sign up to host an upcoming Novel Gatherings meeting.</p>
 
@@ -25,14 +38,11 @@
     </div>
 }
 
-@if (!string.IsNullOrEmpty(successMessage))
+@if (!canSignUp)
 {
-    <div class="alert alert-success">
-        @successMessage
-    </div>
+    <p>Hosting registration is unavailable for this month.</p>
 }
-
-@if (availableBooks.Count == 0)
+else if (availableBooks.Count == 0)
 {
     <div class="alert alert-warning">
         No books are currently available for hosting.
@@ -48,9 +58,7 @@ else
             <EditForm Model="formModel"
                       OnValidSubmit="SubmitSignupAsync">
 
-                <DataAnnotationsValidator />
-
-                <ValidationSummary class="text-danger" />
+                <DataAnnotationsValidator />                
                 
                 <div class="mb-3">
                     <label for="bookId" class="form-label">Select Book</label>
@@ -79,15 +87,22 @@ else
 
                     <InputDate id="hostingDate"
                             class="form-control"
-                            @bind-Value="formModel.HostingDate" />
+                            @bind-Value="formModel.HostingDate"
+                            min="@minDate.ToString("yyyy-MM-dd")"
+                            max="@maxDate.ToString("yyyy-MM-dd")"
+                            ParsingErrorMessage="Please enter a valid hosting date." />
 
                     <ValidationMessage For="() => formModel.HostingDate"
                                     class="text-danger" />
                 </div>
 
                 <button type="submit" class="btn btn-primary">
-                    Submit Hosting Registration
+                    Sign Up
                 </button>
+
+                <a href="/hosting" class="btn btn-secondary">
+                    Cancel
+                </a>
 
             </EditForm>
 
@@ -95,54 +110,63 @@ else
     </div>
 }
 
-<h3>Upcoming Hosting Registrations</h3>
-
-@if (hostingSignups.Count == 0)
-{
-    <p>No hosting registrations are currently available.</p>
-}
-else
-{
-    <div class="table-responsive">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Host</th>
-                    <th>Book</th>
-                    <th>Date</th>                    
-                </tr>
-            </thead>
-
-            <tbody>
-                @foreach (var signup in hostingSignups)
-                {
-                    <tr>
-                        <td>@signup.HostUser.FirstName @signup.HostUser.LastName</td>
-                        <td>@signup.Book.Title</td>
-                        <td>@signup.HostingDate.ToString("MMM dd, yyyy")</td>                        
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-}
 
 @code {
     private List<Book> availableBooks = new();
-    private List<HostingSignup> hostingSignups = new();
+    
+    //Prevents the form from displaying if URL contains invalid month, month outside of schedule, someone already signed up for that month
+    private bool canSignUp = false;
+        
+    [SupplyParameterFromQuery]
+    private string? Month { get; set; }
 
+    private DateOnly monthStart;
+    private DateOnly minDate;
+    private DateOnly maxDate;
     private string? currentUserId;
-    private string? errorMessage;
-    private string? successMessage;
+    private string? errorMessage;    
+    private HostingForm formModel = new();
 
-    private HostingForm formModel = new()
-    {
-        HostingDate = DateOnly.FromDateTime(DateTime.Today.AddDays(7))
-    };
 
     // Loads available books, hosting registrations, and the authenticated user.
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnParametersSetAsync()
     {
+        canSignUp = false;
+        errorMessage = null;
+        formModel = new();
+        
+        // Convert the month from the URL into a DateOnly.
+        if (!DateOnly.TryParseExact(
+            $"{Month}-01",
+            "yyyy-MM-dd",
+            CultureInfo.InvariantCulture,
+            DateTimeStyles.None,
+            out monthStart))
+        {
+            errorMessage = "Invalid hosting month.";
+            return;
+        }
+
+        // Calculate the rolling 12-month schedule.
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        var currentMonth = new DateOnly(today.Year, today.Month, 1);
+        var endMonth = currentMonth.AddMonths(12);
+
+        // Verify that the requested month is within the schedule.
+        if (monthStart < currentMonth || monthStart >= endMonth)
+        {
+            errorMessage = "The selected month is outside the hosting schedule.";
+            return;
+        }
+
+        // Calculate the earliest and latest permitted hosting dates.
+        minDate = monthStart < today ? today : monthStart;
+        maxDate = monthStart.AddMonths(1).AddDays(-1); //Accounts for different month lengths and leap years
+
+        // Set the initial date in the form.
+        formModel.HostingDate = minDate;
+        
+        // Get user ID from the authentication state.
         var authState =
             await AuthenticationStateProvider.GetAuthenticationStateAsync();
 
@@ -151,30 +175,50 @@ else
 
         availableBooks = await HostingService.GetAvailableBooksAsync();
 
-        await LoadHostingSignupsAsync();
-    }
+        // Check whether the selected month is already reserved.
+        var hostingSignups = await HostingService.GetHostingSignupsAsync();
 
-    // Loads existing hosting registrations.
-    private async Task LoadHostingSignupsAsync()
-    {
-        hostingSignups = await HostingService.GetHostingSignupsAsync();
+        if (hostingSignups.Any(h =>
+            h.HostingDate.Year == monthStart.Year &&
+            h.HostingDate.Month == monthStart.Month))
+        {
+            errorMessage = "Someone has already signed up to host this month.";
+            return;
+        }
+
+        canSignUp = true;
     }
 
     // Validates and saves a new hosting registration.
     private async Task SubmitSignupAsync()
     {
-        errorMessage = null;
-        successMessage = null;
+        errorMessage = null;        
 
+        //Verify user is signed in
         if (string.IsNullOrEmpty(currentUserId))
         {
             errorMessage = "You must be logged in.";
             return;
         }
 
+        //Verify a book is selected
         if (formModel.BookId <= 0)
         {
             errorMessage = "Please select a book.";
+            return;
+        }
+
+        // Verify that hosting registration is available.
+        if (!canSignUp)
+        {
+            errorMessage = "Hosting registration is unavailable for this month.";
+            return;
+        }
+
+        // Verify that the selected date is within the permitted date range.
+        if (formModel.HostingDate < minDate || formModel.HostingDate > maxDate)
+        {
+            errorMessage = "Please select a date within the selected hosting month.";
             return;
         }
 
@@ -187,15 +231,8 @@ else
                 HostingDate = formModel.HostingDate                
             };
 
-            await HostingService.CreateHostingSignupAsync(signup);
-
-            successMessage = "Your hosting registration was submitted successfully!";
-
-            formModel.BookId = 0;            
-
-            availableBooks = await HostingService.GetAvailableBooksAsync();
-
-            await LoadHostingSignupsAsync();
+            await HostingService.CreateHostingSignupAsync(signup);            
+            Navigation.NavigateTo("/hosting");
         }
         catch (InvalidOperationException ex)
         {
@@ -209,7 +246,7 @@ else
         [Range(1, int.MaxValue, ErrorMessage = "Select a book.")]
         public int BookId { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Select a hosting date.")]
         public DateOnly HostingDate { get; set; }
     }
 }

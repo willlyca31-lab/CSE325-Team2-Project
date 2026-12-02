@@ -1,0 +1,79 @@
+@page "/hosting/details"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+
+@using CSE325_Team2_Project.Models
+@using CSE325_Team2_Project.Services
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Components.Authorization
+
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+@inject HostingSignupService HostingService
+
+<PageTitle>Hosting Details</PageTitle>
+<a href="/hosting" class="btn btn-secondary mb-3">
+    &larr; Back to Hosting Schedule
+</a>
+
+@if (hostingSignup is null)
+{
+    <h1>Hosting Details</h1>
+    <p>Hosting registration not found.</p>
+}
+else
+{
+    <h1>@hostingSignup.HostingDate.ToString("MMMM yyyy") Meeting</h1>
+
+    <h2>Meeting Information</h2>
+    @* Host information and meeting date *@
+    <p><strong>Host:</strong> @hostingSignup.HostUser.FirstName @hostingSignup.HostUser.LastName</p>
+    <p><strong>Date:</strong> @hostingSignup.HostingDate.ToString("MMMM d, yyyy")</p>
+    <p>
+        <strong>Location:</strong><br />
+        @hostingSignup.HostUser.StreetAddress<br />
+        @hostingSignup.HostUser.City, @hostingSignup.HostUser.State @hostingSignup.HostUser.ZipCode
+    </p>
+
+    <h2>Selected Book</h2>
+    @* BookCard component *@
+    <BookCard Book="@hostingSignup.Book" />
+
+    @* Edit and Delete buttons--restrict to future meetings only, check if logged in user is the host *@
+    @if (hostingSignup.HostUserId == currentUserId &&
+        hostingSignup.HostingDate >= DateOnly.FromDateTime(DateTime.Today))
+    {
+        <a href="@($"/hosting/edit?id={hostingSignup.Id}")" class="btn btn-secondary">
+            Edit Meeting
+        </a>
+
+        <a href="@($"/hosting/delete?id={hostingSignup.Id}")" class="btn btn-danger">
+            Delete Meeting
+        </a>
+    }
+}
+
+@code
+{
+    private string? currentUserId;
+    [SupplyParameterFromQuery]
+    private int? Id { get; set; }
+
+    private HostingSignup? hostingSignup;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Id is null || Id <= 0)
+        {
+            hostingSignup = null;
+            return;
+        }
+
+        hostingSignup = await HostingService.GetHostingSignupByIdAsync(Id.Value);
+
+        // Get the currently authenticated user's ID.
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+
+        currentUserId = authState.User.FindFirst(
+            ClaimTypes.NameIdentifier)?.Value;
+    }
+}
