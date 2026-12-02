@@ -1,7 +1,42 @@
 ﻿@page "/"
+@using CSE325_Team2_Project.Services
+@using CSE325_Team2_Project.Models
+@inject HostingSignupService HostingService
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Novel Gatherings</PageTitle>
+<div class="hero">
+    <img src="images/books.webp" alt="a shelf of books" width="1000" height="500" class="hero-image" fetchpriority="high">
+</div>
+<h1 class="landing">Novel Gatherings</h1>
 
-<h1>Hello, world!</h1>
+<section class="next-meeting">
+    <h2>Next meeting</h2>
 
-Welcome to your new app.
+    @if (nextMeeting is null)
+    {
+        <p>No meeting is scheduled yet.</p>
+        <a href="hosting-signup" class="btn btn-primary">Sign up to host</a>
+    }
+    else
+    {
+        <p><strong>@nextMeeting.HostingDate.ToString("dddd, MMMM d, yyyy")</strong></p>
+        <p>Hosted by: @nextMeeting.HostUser.FirstName @nextMeeting.HostUser.LastName</p>
+        <p>
+           This month's book is:
+            <a href="@($"books/details?id={nextMeeting.Book.Id}")"><em>@nextMeeting.Book.Title</em></a>
+            by @nextMeeting.Book.Author
+        </p>
+    }
+</section>
+
+@code {
+    private HostingSignup? nextMeeting;
+
+    protected override async Task OnInitializedAsync()
+    {
+        nextMeeting = await HostingService.GetNextMeetingAsync();
+    }
+}
+
+
+

@@ -82,4 +82,18 @@ public class HostingSignupService
 
         await db.SaveChangesAsync();
     }
+
+    // Gets the next upcoming meeting (today or later), with its book and host.
+    public async Task<HostingSignup?> GetNextMeetingAsync()
+    {
+        await using var db = await _factory.CreateDbContextAsync();
+        var today = DateOnly.FromDateTime(DateTime.Today);
+
+        return await db.HostingSignups
+            .Include(h => h.Book)
+            .Include(h => h.HostUser)
+            .Where(h => h.HostingDate >= today)
+            .OrderBy(h => h.HostingDate)
+            .FirstOrDefaultAsync();
+    }
 }
