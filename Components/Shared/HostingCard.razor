@@ -1,0 +1,44 @@
+@using CSE325_Team2_Project.Models
+
+@*Card will be a link to either the sign up page or the details page depending on if someone is signed up to host*@
+<a href="@Url" class="hosting-card-link">
+    <div class="hosting-card">
+        <h3>@Month.ToString("MMMM yyyy")</h3>
+
+        @if (HostingSignup is not null)
+        {
+            @*Show Host*@
+            @*Using an if statement because when card is being use on profile page it does not need to display the name of the host*@
+            if (ShowHost)
+            {
+                <p><strong>Host:</strong> @HostingSignup.HostUser.FirstName @HostingSignup.HostUser.LastName</p>
+            }
+            @*Show Book Information*@            
+            <p><strong>@HostingSignup.Book.Title</strong> by @HostingSignup.Book.Author</p>
+        }
+        else
+        {
+            <p><strong>Host needed.</strong></p>
+            <span class="sign-up-button btn btn-primary">
+                Sign Up to Host
+            </span>
+        }        
+    </div>
+</a>
+
+@code{
+    [Parameter]
+    public DateOnly Month { get; set; }
+
+    [Parameter]
+    public HostingSignup? HostingSignup { get; set; }
+
+    [Parameter]
+    public bool ShowHost { get; set; } = true;
+
+    //Properties
+    private string SignUpUrl => $"/hosting/signup?month={Month.ToString("yyyy-MM")}";
+    private string DetailsUrl => $"/hosting/details?id={HostingSignup?.Id}";
+
+    private string Url => HostingSignup is null ? SignUpUrl : DetailsUrl;
+}
