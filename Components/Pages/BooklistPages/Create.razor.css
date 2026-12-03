@@ -1,0 +1,184 @@
+.create-book-page {
+    max-width: 680px;
+    margin: 0 auto 3rem;
+    padding: 0 1rem;
+    font-family: var(--font-body);
+    color: var(--color-primary);
+}
+
+/* Header */
+.create-header {
+    text-align: center;
+    padding-bottom: 1rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 2px solid var(--color-accent3);
+}
+
+.create-eyebrow {
+    margin: 0 0 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.create-title {
+    margin: 0 auto;
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+}
+
+/* Form Card */
+.form-card {
+    background-color: #ffffff;
+    border: 1px solid var(--color-accent1);
+    border-top: 5px solid var(--color-accent1);
+    border-radius: 0.65rem;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 2px 8px rgba(81, 68, 62, 0.1);
+}
+
+.form-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid #e6e1d8;
+}
+
+.form-card-header h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+}
+
+.form-hint {
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    opacity: 0.85;
+}
+
+/* Labels & Inputs */
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.35rem;
+}
+
+.req-pill {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background-color: rgba(121, 139, 116, 0.2);
+    color: var(--color-primary);
+    border: 1px solid var(--color-accent1);
+}
+
+.book-input.form-control {
+    background-color: var(--color-background);
+    border-color: #cfc6ba;
+    color: var(--color-primary);
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.4rem;
+}
+
+.book-input.form-control:focus {
+    background-color: #ffffff;
+    border-color: var(--color-accent1);
+    box-shadow: 0 0 0 0.2rem rgba(121, 139, 116, 0.25);
+}
+
+/* Validation styling */
+::deep .validation-summary ul {
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 1rem 0.75rem 2rem;
+    background-color: rgba(198, 139, 131, 0.16);
+    border: 1px solid var(--color-accent2);
+    border-left: 4px solid #a63a3a;
+    border-radius: 0.4rem;
+    color: #822828;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+::deep .validation-message {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #a63a3a;
+}
+
+::deep .book-input.form-control.invalid {
+    border-color: #a63a3a;
+    background-color: rgba(198, 139, 131, 0.08);
+    outline: none;
+}
+
+::deep .book-input.form-control.valid.modified {
+    border-color: var(--color-accent1);
+    outline: none;
+}
+
+/* Actions */
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid #e6e1d8;
+}
+
+.btn.btn-primary.btn-submit {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-weight: 700;
+    padding: 0.55rem 1.2rem;
+    border-radius: 0.45rem;
+}
+
+.btn.btn-primary.btn-submit:hover,
+.btn.btn-primary.btn-submit:focus {
+    background-color: #3d332e;
+    border-color: #3d332e;
+    color: #ffffff;
+}
+
+.back-link {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.back-link:hover,
+.back-link:focus {
+    color: var(--color-accent1);
+    text-decoration-thickness: 2px;
+}
+
+@media (max-width: 575.98px) {
+    .form-card {
+        padding: 1.15rem 1.1rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+}

@@ -8,7 +8,85 @@
 
 <PageTitle>Book List</PageTitle>
 
-<h1>Book List</h1>
+<div class="booklist-page">
+    <header class="booklist-header">
+        <div>
+            <p class="booklist-eyebrow">Book Club</p>
+            <h1 class="booklist-title">Book List</h1>
+        </div>
+
+        <a class="btn btn-primary btn-recommend" href="books/create">
+            <span aria-hidden="true">+</span>
+            <span>Recommend a new book for the list</span>
+        </a>
+    </header>
+
+    <section class="filter-panel" aria-label="Filter books">
+        <label class="filter-label">
+            <span>Search by title:</span>
+            <input type="search" class="form-control filter-input" placeholder="Filter both lists by title..."
+                   @bind="titleFilter" @bind:event="oninput" @bind:after="RefreshGrids" />
+        </label>
+    </section>
+
+    <section class="book-section" aria-labelledby="available-heading">
+        <div class="section-header">
+            <h2 id="available-heading">Available to select</h2>
+            <span class="section-tag section-tag--available">Open</span>
+        </div>
+
+        <div class="grid-card">
+            <QuickGrid @ref="availableGrid" Class="table book-grid" ItemsProvider="availableProvider"
+                       Pagination="availablePagination">
+                <PropertyColumn Property="book => book.Title" Sortable="true" IsDefaultSortColumn="true" />
+                <PropertyColumn Property="book => book.Author" Sortable="true" />
+                <PropertyColumn Property="book => book.PublishYear" Title="Year" Sortable="true" />
+                <PropertyColumn Property="book => book.Genre" Sortable="true" />
+
+                <TemplateColumn Context="book" Title="Actions" Class="actions-col">
+                    <div class="action-group">
+                        <a class="row-link" href="@($"books/edit?id={book.Id}")">Edit</a>
+                        <span class="row-sep" aria-hidden="true">|</span>
+                        <a class="row-link" href="@($"books/details?id={book.Id}")">Details</a>
+                        <span class="row-sep" aria-hidden="true">|</span>
+                        <a class="row-link row-link--delete" href="@($"books/delete?id={book.Id}")">Delete</a>
+                    </div>
+                </TemplateColumn>
+            </QuickGrid>
+        </div>
+
+        <Paginator State="availablePagination" />
+    </section>
+
+    <section class="book-section" aria-labelledby="selected-heading">
+        <div class="section-header">
+            <h2 id="selected-heading">Already selected</h2>
+            <span class="section-tag section-tag--selected">Selected</span>
+        </div>
+
+        <div class="grid-card">
+            <QuickGrid @ref="selectedGrid" Class="table book-grid" ItemsProvider="selectedProvider"
+                       Pagination="selectedPagination">
+                <PropertyColumn Property="book => book.Title" Sortable="true" IsDefaultSortColumn="true" />
+                <PropertyColumn Property="book => book.Author" Sortable="true" />
+                <PropertyColumn Property="book => book.PublishYear" Title="Year" Sortable="true" />
+                <PropertyColumn Property="book => book.Genre" Sortable="true" />
+
+                <TemplateColumn Context="book" Title="Actions" Class="actions-col">
+                    <div class="action-group">
+                        <a class="row-link" href="@($"books/edit?id={book.Id}")">Edit</a>
+                        <span class="row-sep" aria-hidden="true">|</span>
+                        <a class="row-link" href="@($"books/details?id={book.Id}")">Details</a>
+                    </div>
+                </TemplateColumn>
+            </QuickGrid>
+        </div>
+
+        <Paginator State="selectedPagination" />
+    </section>
+</div>
+
+@* <h1>Book List</h1>
 
 <div>
     <label>
@@ -52,7 +130,7 @@
     </TemplateColumn>
 </QuickGrid>
 
-<Paginator State="selectedPagination" />
+<Paginator State="selectedPagination" /> *@
 
 @code {
     // Two QuickGrids - one for available books and one for books that have already been selected

@@ -7,50 +7,67 @@
 
 <PageTitle>Delete</PageTitle>
 
-<h1>Delete</h1>
+<div class="delete-book-page">
+    <header class="delete-header">
+        <p class="delete-eyebrow">Book Club Catalog</p>
+        <h1 class="delete-title">Delete</h1>
+    </header>
 
-<div>
-    <h2>Book</h2>
-    <hr />
-    @if (book is null)
-    {
-        <p><em>Loading...</em></p>
-    }
-    else
-    {
-        <dl class="row">
-            <dt class="col-sm-2">Title</dt>
-            <dd class="col-sm-10">@book.Title</dd>
-        </dl>
-        <dl class="row">
-            <dt class="col-sm-2">Author</dt>
-            <dd class="col-sm-10">@book.Author</dd>
-        </dl>
-        <dl class="row">
-            <dt class="col-sm-2">Published Year</dt>
-            <dd class="col-sm-10">@book.PublishYear</dd>
-        </dl>
-        <dl class="row">
-            <dt class="col-sm-2">Genre</dt>
-            <dd class="col-sm-10">@book.Genre</dd>
-        </dl>
+    <section class="delete-card" aria-labelledby="delete-book-heading">
+        <div class="delete-card-header">
+            <h2 id="delete-book-heading">Book</h2>
+            @if (book is not null)
+            {
+                <span class="status-pill @(book.IsSelected ? "status-pill--selected" : "status-pill--available")">
+                    @(book.IsSelected ? "Selected" : "Available")
+                </span>
+            }
+        </div>
 
-        @if (book.IsSelected)
+        @if (book is null)
         {
-            <div class="alert alert-warning" role="alert">
-                This book has been selected for a meeting, so it can't be deleted.
-            </div>
-            <a href="/books">Back to List</a>
+            <p class="loading-state"><em>Loading...</em></p>
         }
         else
         {
-            <p>Are you sure you want to delete this book?</p>
-            <EditForm method="post" Model="book" OnValidSubmit="DeleteBook" FormName="delete" Enhance>
-                <button type="submit" class="btn btn-danger">Delete</button> |
-                <a href="/books">Back to List</a>
-            </EditForm>
+            <dl class="row detail-list">
+                <dt class="col-sm-3 detail-term">Title</dt>
+                <dd class="col-sm-9 detail-value detail-value--title">@book.Title</dd>
+
+                <dt class="col-sm-3 detail-term">Author</dt>
+                <dd class="col-sm-9 detail-value">@book.Author</dd>
+
+                <dt class="col-sm-3 detail-term">Published Year</dt>
+                <dd class="col-sm-9 detail-value">@book.PublishYear</dd>
+
+                <dt class="col-sm-3 detail-term">Genre</dt>
+                <dd class="col-sm-9 detail-value">@book.Genre</dd>
+            </dl>
+
+            @if (book.IsSelected)
+            {
+                <div class="blocked-notice" role="alert">
+                    This book has been selected for a meeting, so it can't be deleted.
+                </div>
+                <div class="delete-actions">
+                    <a class="back-link" href="/books">Back to List</a>
+                </div>
+            }
+            else
+            {
+                <div class="confirm-box">
+                    <p class="confirm-prompt">Are you sure you want to delete this book?</p>
+                    <EditForm method="post" Model="book" OnValidSubmit="DeleteBook" FormName="delete" Enhance>
+                        <div class="delete-actions">
+                            <button type="submit" class="btn btn-danger btn-delete">Delete</button>
+                            <span class="action-sep" aria-hidden="true">|</span>
+                            <a class="back-link" href="/books">Back to List</a>
+                        </div>
+                    </EditForm>
+                </div>
+            }
         }
-    }
+    </section>
 </div>
 
 @code {
