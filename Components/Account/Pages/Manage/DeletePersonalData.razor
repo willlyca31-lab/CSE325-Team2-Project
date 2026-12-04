@@ -2,12 +2,14 @@
 
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.AspNetCore.Identity
+@using Microsoft.EntityFrameworkCore
 @using CSE325_Team2_Project.Data
 
 @inject UserManager<ApplicationUser> UserManager
 @inject SignInManager<ApplicationUser> SignInManager
 @inject IdentityRedirectManager RedirectManager
 @inject ILogger<DeletePersonalData> Logger
+@inject ApplicationDbContext DbContext
 
 <PageTitle>Delete Account</PageTitle>
 
@@ -22,6 +24,12 @@
     <p class="mb-0">
         This action is permanent and cannot be undone.
         Your account and personal information will be deleted.
+    </p>
+    <p class="mb-0">
+        Your hosting sign-ups will be removed, and books you've selected will become available to other users.
+    </p>
+    <p class="mb-0">
+        Books you've recommended will remain in the booklist, but will no longer be associated with your account.
     </p>
 </div>
 
@@ -38,7 +46,7 @@
             </div>
         }
         <button class="w-100 btn btn-lg btn-danger" type="submit">Permanently Delete My Account</button>
-        <a href="/Account/Manage"class="w-100 btn btn-outline-secondary mt-2">
+        <a href="/Account/Manage" class="w-100 btn btn-outline-secondary mt-2">
             Cancel
         </a>
     </EditForm>
@@ -76,21 +84,70 @@
             return;
         }
 
+        // Verify the member's password before making any changes.
         if (requirePassword && !await UserManager.CheckPasswordAsync(user, Input.Password))
         {
             message = "Error: Incorrect password.";
             return;
         }
 
-        var result = await UserManager.DeleteAsync(user);
-        if (!result.Succeeded)
+        var userId = await UserManager.GetUserIdAsync(user);
+
+        // Begin a transaction so all database changes succeed or fail together (hosting sign-up, book recommendations, and account deletion).
+        await using var transaction = await DbContext.Database.BeginTransactionAsync();
+
+        try
         {
-            throw new InvalidOperationException("Unexpected error occurred deleting user.");
+            // Retrieve all hosting sign-ups belonging to this member
+            var hostingSignups = await DbContext.HostingSignups
+                .Include(h => h.Book)
+                .Where(h => h.HostUserId == userId)
+                .ToListAsync();
+
+            var today = DateOnly.FromDateTime(DateTime.Today);
+
+            // Release books selected for upcoming meetings.
+            // Books from past meetings remain marked as selected.
+            foreach (var signup in hostingSignups)
+            {
+                if (signup.HostingDate >= today)
+                {
+                    signup.Book.IsSelected = false;
+                }
+            }
+
+            // Remove all hosting sign-ups belonging to this member.
+            DbContext.HostingSignups.RemoveRange(hostingSignups);
+
+            await DbContext.SaveChangesAsync();
+
+            // Delete the member's account.
+            // PostgreSQL automatically clears their book recommendation associations (sets to null).
+            var result = await UserManager.DeleteAsync(user);
+
+            if (!result.Succeeded)
+            {
+                throw new InvalidOperationException(
+                    "Unexpected error occurred deleting user.");
+            }
+
+            // Commit all database changes.
+            await transaction.CommitAsync();
+        }
+        catch (Exception ex)
+        {
+            // Undo all database changes if any operation fails.
+            await transaction.RollbackAsync();
+
+            Logger.LogError(ex, "Error deleting user with ID '{UserId}'.", userId);
+
+            message = "Error: Unable to delete your account. Please try again.";
+            return;
         }
 
+        // Sign out only after the account has been successfully deleted.
         await SignInManager.SignOutAsync();
 
-        var userId = await UserManager.GetUserIdAsync(user);
         Logger.LogInformation("User with ID '{UserId}' deleted themselves.", userId);
 
         RedirectManager.RedirectTo("/");

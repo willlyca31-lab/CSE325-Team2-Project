@@ -3,6 +3,9 @@
 
 @using Microsoft.AspNetCore.Identity
 @using CSE325_Team2_Project.Data
+@using Microsoft.EntityFrameworkCore @*Allows access to EF Core database query methods*@
+@using CSE325_Team2_Project.Models @*Allows access to Book and HostingSignup models*@
+@inject IDbContextFactory<ApplicationDbContext> DbFactory 
 
 @inject UserManager<ApplicationUser> UserManager
 @inject IdentityRedirectManager RedirectManager
@@ -65,24 +68,60 @@
     <div class="card mb-4">
         <div class="card-body">
             <h4 class="card-title">My Hosting Sign-Ups</h4>
-            <p class="text-muted mb-0">
-                Your upcoming hosting dates will appear here.
-            </p>
+
+            @if (hostingSignUps.Count == 0)
+            {
+                <p class="text-muted">
+                    You haven't signed up to host yet.
+                </p>
+            }
+            else
+            {
+                <div class="hosting-card-container">
+                    @foreach (var signUp in hostingSignUps)
+                    {
+                        <HostingCard Month="@signUp.HostingDate" HostingSignup="@signUp" ShowHost="false" />
+                    }
+                </div>
+            }
+
+            <a href="/hosting" class="btn btn-primary">
+                View Hosting Schedule
+            </a>
         </div>
     </div>
 
     <div class="card mb-4">
         <div class="card-body">
             <h4 class="card-title">My Book Recommendations</h4>
-            <p class="text-muted mb-0">
-                Books you've recommended will appear here.
-            </p>
+
+            @if (recommendedBooks.Count == 0)
+            {
+                <p class="text-muted">
+                    You haven't recommended any books yet.
+                </p>
+            }
+            else
+            {
+                <div class="book-card-container">
+                    @foreach (var book in recommendedBooks)
+                    {
+                        <BookCard Book="@book" />
+                    }
+                </div>
+            }
+
+            <a href="/books/create" class="btn btn-primary">
+                Recommend a Book
+            </a>
         </div>
     </div>
 }
 
 @code {
     private ApplicationUser? user;
+    private List<Book> recommendedBooks = new();
+    private List<HostingSignup> hostingSignUps = new();
 
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
@@ -93,8 +132,27 @@
 
         if (user is null)
         {
-            RedirectManager.RedirectToInvalidUser(
-                UserManager, HttpContext);
+            RedirectManager.RedirectToInvalidUser(UserManager, HttpContext);
+            return;
         }
+
+        // Create database context
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        // Retrieve books recommended by the current user
+        recommendedBooks = await db.Books
+            .AsNoTracking()
+            .Where(b => b.RecommendedByUserId == user.Id)
+            .OrderBy(b => b.Title)
+            .ToListAsync();
+
+        // Retrieve hosting sign-ups for the current user
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        hostingSignUps = await db.HostingSignups
+            .AsNoTracking()
+            .Include(h => h.Book)
+            .Where(h => h.HostUserId == user.Id && h.HostingDate >= today)
+            .OrderBy(h => h.HostingDate)
+            .ToListAsync();
     }
 }

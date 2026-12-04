@@ -1,0 +1,15 @@
+@using CSE325_Team2_Project.Models
+
+@*Book Card is a link to details page*@
+<a href="@($"books/details?id={Book.Id}")" class="book-card-link">
+    <div class="book-card">
+        <h3>@Book.Title</h3>
+        <p>by @Book.Author</p>
+    </div>
+</a>
+
+@code {
+    [Parameter]
+    public Book Book { get; set; } = default!;
+    
+}

@@ -1,0 +1,53 @@
+@page "/hosting"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+
+@using CSE325_Team2_Project.Models
+@using CSE325_Team2_Project.Services
+
+@inject HostingSignupService HostingService
+
+<PageTitle>Hosting Schedule</PageTitle>
+
+<h1>Hosting Schedule</h1>
+
+<p>View upcoming Novel Gatherings meetings or sign up to host.</p>
+
+@*Match the existing hosting sign-ups to the months displayed*@
+@*and display hosting cards for each month*@
+<div class="hosting-card-container">    
+    @foreach (var month in months)
+    {
+        var signup = hostingSignups.FirstOrDefault(h =>
+            h.HostingDate.Year == month.Year &&
+            h.HostingDate.Month == month.Month);
+
+        <HostingCard Month="@month"
+                     HostingSignup="@signup"
+                     ShowHost="true" />
+    }
+</div>
+
+
+@code {
+    // List to hold upcoming hosting sign-ups
+    private List<HostingSignup> hostingSignups = new();
+    // List to hold the next months to be displayed on the page
+    private List<DateOnly> months = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Retrieve existing hosting sign-ups
+        hostingSignups = await HostingService.GetHostingSignupsAsync();
+
+        // Get the first day of the current month
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        var currentMonth = new DateOnly(today.Year, today.Month, 1);
+
+        // Generate the next 12 months, including the current month, to be displayed on the page
+        months.Clear(); //to make sure multiple cards aren't created for the same month
+        for (int i = 0; i < 12; i++)
+        {
+            months.Add(currentMonth.AddMonths(i));
+        }
+    }
+}

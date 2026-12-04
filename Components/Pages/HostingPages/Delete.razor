@@ -1,0 +1,184 @@
+
+@page "/hosting/delete"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@rendermode InteractiveServer
+
+
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Components.Authorization
+@using CSE325_Team2_Project.Models
+@using CSE325_Team2_Project.Services
+
+@inject HostingSignupService HostingService
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager Navigation
+
+<PageTitle>Delete Hosting Registration</PageTitle>
+
+<a href="/hosting" class="btn btn-secondary mb-3">
+    &larr; Back to Hosting Schedule
+</a>
+
+@if (canDelete && hostingSignup is not null)
+{
+    <h1>Delete Meeting - @hostingSignup.HostingDate.ToString("MMMM yyyy")</h1>
+}
+else
+{
+    <h1>Delete Hosting Registration</h1>
+}
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger">
+        @errorMessage
+    </div>
+}
+
+@if (canDelete && hostingSignup is not null)
+{
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <h4>Meeting Information</h4>
+
+            <p>
+                <strong>Host:</strong>
+                @hostingSignup.HostUser.FirstName
+                @hostingSignup.HostUser.LastName
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                @hostingSignup.HostingDate.ToString("MMMM d, yyyy")
+            </p>
+
+            <h4>Selected Book</h4>
+
+            <BookCard Book="@hostingSignup.Book" />
+
+        </div>
+    </div>
+
+    <div class="alert alert-warning" role="alert">
+        <p>
+            <strong>Are you sure you want to delete your hosting registration?</strong>
+        </p>
+        <p>
+            This action is permanent and cannot be undone.
+        </p>
+        <p class="mb-0">
+            Your hosting registration will be removed,
+            the month will become available for another member to host,
+            and your selected book will return to the available books list.
+        </p>
+    </div>
+
+    <button type="button"
+            class="btn btn-danger"
+            @onclick="DeleteSignupAsync">
+        Delete Meeting
+    </button>
+
+    <a href="@($"/hosting/details?id={Id}")"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+}
+
+
+@code {
+// Controls whether the current user can delete the hosting registration.
+private bool canDelete = false;
+
+[SupplyParameterFromQuery]
+private int? Id { get; set; }
+
+private HostingSignup? hostingSignup;
+private string? currentUserId;
+private string? errorMessage;
+
+
+// Loads the hosting registration and verifies permission to delete it.
+protected override async Task OnParametersSetAsync()
+{
+    canDelete = false;
+    errorMessage = null;
+    hostingSignup = null;
+
+    // Verify that a valid hosting signup ID was supplied.
+    if (Id is null || Id <= 0)
+    {
+        errorMessage = "Invalid hosting registration ID.";
+        return;
+    }
+
+    // Retrieve the existing hosting registration.
+    hostingSignup = await HostingService.GetHostingSignupByIdAsync(Id.Value);
+
+    if (hostingSignup is null)
+    {
+        errorMessage = "Hosting registration not found.";
+        return;
+    }
+
+    // Get the currently authenticated user's ID.
+    var authState =
+        await AuthenticationStateProvider.GetAuthenticationStateAsync();
+
+    currentUserId = authState.User.FindFirst(
+        ClaimTypes.NameIdentifier)?.Value;
+
+    // Verify that the current user is the host.
+    if (string.IsNullOrEmpty(currentUserId) ||
+        hostingSignup.HostUserId != currentUserId)
+    {
+        errorMessage = "You are not authorized to delete this meeting.";
+        return;
+    }
+
+    var today = DateOnly.FromDateTime(DateTime.Today);
+
+    // Verify that the meeting has not already occurred.
+    if (hostingSignup.HostingDate < today)
+    {
+        errorMessage = "Past meetings cannot be deleted.";
+        return;
+    }
+
+    canDelete = true;
+    }
+
+    // Validates and deletes an existing hosting registration.
+    private async Task DeleteSignupAsync()
+    {
+        errorMessage = null;
+
+        // Verify that the user is signed in.
+        if (string.IsNullOrEmpty(currentUserId))
+        {
+            errorMessage = "You must be logged in.";
+            return;
+        }
+
+        // Verify that the hosting registration can be deleted.
+        if (!canDelete || Id is null)
+        {
+            errorMessage = "This hosting registration cannot be deleted.";
+            return;
+        }
+
+        try
+        {
+            await HostingService.DeleteHostingSignupAsync(
+                Id.Value,
+                currentUserId);
+
+            Navigation.NavigateTo("/hosting");
+        }
+        catch (InvalidOperationException ex)
+        {
+            errorMessage = ex.Message;
+        }
+    }
+}

@@ -1,0 +1,257 @@
+
+@page "/hosting/edit"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@rendermode InteractiveServer
+
+
+@using System.Security.Claims
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Authorization
+@using CSE325_Team2_Project.Models
+@using CSE325_Team2_Project.Services
+
+@inject HostingSignupService HostingService
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager Navigation
+
+<PageTitle>Edit Hosting Registration</PageTitle>
+
+<a href="/hosting" class="btn btn-secondary mb-3">
+    &larr; Back to Hosting Schedule
+</a>
+
+@if (canEdit)
+{
+    <h1>Edit Meeting - @monthStart.ToString("MMMM yyyy")</h1>
+}
+else
+{
+    <h1>Edit Hosting Registration</h1>
+}
+
+<p>Update your selected book or hosting date.</p>
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger">
+        @errorMessage
+    </div>
+}
+
+@if (canEdit)
+{
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <h4>Edit Meeting Information</h4>
+
+            <EditForm Model="formModel"
+                      OnValidSubmit="UpdateSignupAsync">
+
+                <DataAnnotationsValidator />                
+                
+                <div class="mb-3">
+                    <label for="bookId" class="form-label">Select Book</label>
+
+                    <InputSelect id="bookId"
+                                class="form-select"
+                                @bind-Value="formModel.BookId">
+
+                        <option value="0">Select a book</option>
+
+                        @foreach (var book in availableBooks)
+                        {
+                            <option value="@book.Id">
+                                @book.Title — @book.Author
+                            </option>
+                        }
+
+                    </InputSelect>
+
+                    <ValidationMessage For="() => formModel.BookId"
+                                    class="text-danger" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="hostingDate" class="form-label">Hosting Date</label>
+
+                    <InputDate id="hostingDate"
+                            class="form-control"
+                            @bind-Value="formModel.HostingDate"
+                            min="@minDate.ToString("yyyy-MM-dd")"
+                            max="@maxDate.ToString("yyyy-MM-dd")"
+                            ParsingErrorMessage="Please enter a valid hosting date." />
+
+                    <ValidationMessage For="() => formModel.HostingDate"
+                                    class="text-danger" />
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Changes
+                </button>
+
+                <a href="@($"/hosting/details?id={Id}")" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </EditForm>
+
+        </div>
+    </div>
+}
+
+
+@code {
+    private List<Book> availableBooks = new();
+    
+    //Controls whether the current user can edit the hosting registration.
+    private bool canEdit = false;
+
+    [SupplyParameterFromQuery]
+    private int? Id { get; set; }
+
+    private HostingSignup? hostingSignup;
+
+    private DateOnly monthStart;
+    private DateOnly minDate;
+    private DateOnly maxDate;
+    private string? currentUserId;
+    private string? errorMessage;    
+    private HostingForm formModel = new();
+
+
+    // Loads available books, hosting registrations, and the authenticated user.
+    protected override async Task OnParametersSetAsync()
+    {
+        canEdit = false;
+        errorMessage = null;
+        formModel = new();
+        hostingSignup = null;
+
+        // Verify that a valid hosting signup ID was supplied.
+        if (Id is null || Id <= 0)
+        {
+            errorMessage = "Invalid hosting registration ID.";
+            return;
+        }
+
+        // Retrieve the existing hosting registration.
+        hostingSignup = await HostingService.GetHostingSignupByIdAsync(Id.Value);
+
+        if (hostingSignup is null)
+        {
+            errorMessage = "Hosting registration not found.";
+            return;
+        }
+
+        // Get the currently authenticated user's ID.
+        var authState =
+            await AuthenticationStateProvider.GetAuthenticationStateAsync();
+
+        currentUserId = authState.User.FindFirst(
+            ClaimTypes.NameIdentifier)?.Value;
+
+        // Verify that the current user is the host.
+        if (string.IsNullOrEmpty(currentUserId) ||
+            hostingSignup.HostUserId != currentUserId)
+        {
+            errorMessage = "You are not authorized to edit this meeting.";
+            return;
+        }
+
+        var today = DateOnly.FromDateTime(DateTime.Today);
+
+        // Verify that the meeting has not already occurred.
+        if (hostingSignup.HostingDate < today)
+        {
+            errorMessage = "Past meetings cannot be edited.";
+            return;
+        }
+
+        // Get the first day of the original hosting month.
+        monthStart = new DateOnly(
+            hostingSignup.HostingDate.Year,
+            hostingSignup.HostingDate.Month,
+            1);
+
+        // Calculate the permitted date range.
+        minDate = monthStart < today ? today : monthStart;
+        maxDate = monthStart.AddMonths(1).AddDays(-1);
+
+        // Retrieve available books.
+        availableBooks = await HostingService.GetAvailableBooksAsync();
+
+        // Include the book currently selected for this meeting.
+        availableBooks.Add(hostingSignup.Book);
+
+        // Sort the books alphabetically by title.
+        availableBooks = availableBooks
+            .OrderBy(b => b.Title)
+            .ToList();
+        
+        // Populate the form with the existing registration information.
+        formModel.BookId = hostingSignup.BookId;
+        formModel.HostingDate = hostingSignup.HostingDate;
+
+        canEdit = true;
+    }
+
+    // Validates and saves changes to an existing hosting registration.
+    private async Task UpdateSignupAsync()
+    {
+        errorMessage = null;        
+
+        //Verify user is signed in
+        if (string.IsNullOrEmpty(currentUserId))
+        {
+            errorMessage = "You must be logged in.";
+            return;
+        }
+
+        //Verify a book is selected
+        if (formModel.BookId <= 0)
+        {
+            errorMessage = "Please select a book.";
+            return;
+        }
+        
+        // Verify that the hosting registration can be edited.
+        if (!canEdit || Id is null)
+        {
+            errorMessage = "This hosting registration cannot be edited.";
+            return;
+        }
+
+        // Verify that the selected date is within the permitted date range.
+        if (formModel.HostingDate < minDate || formModel.HostingDate > maxDate)
+        {
+            errorMessage = "Please select a date within the selected hosting month.";
+            return;
+        }
+
+        try
+        {
+            await HostingService.UpdateHostingSignupAsync(
+                Id.Value,
+                currentUserId,
+                formModel.BookId,
+                formModel.HostingDate);
+
+            Navigation.NavigateTo($"/hosting/details?id={Id.Value}");
+        }
+        catch (InvalidOperationException ex)
+        {
+            errorMessage = ex.Message;
+        }
+    }
+
+    // Holds the information entered in the hosting registration form.
+    private class HostingForm
+    {
+        [Range(1, int.MaxValue, ErrorMessage = "Select a book.")]
+        public int BookId { get; set; }
+
+        [Required(ErrorMessage = "Select a hosting date.")]
+        public DateOnly HostingDate { get; set; }
+    }
+}
