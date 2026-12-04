@@ -3,7 +3,12 @@
     --color-accent1: #798B74;       /* sage green */
     --color-accent2: #C68B83;       /* dusty rose */
     --color-accent3: #C6A47e;       /* tan */
+    --color-tan-dark: #856342;     /* warm caramel */
+    --color-sage-dark: #53664E;    /* secondary buttons */
+    --color-sage-darker: #465740;  /* secondary button hover */
     --color-background: #F2F3F4;    /* pearl gray */
+    --color-danger: #9E4545;       /* muted red */
+    --color-danger-dark: #843838;  /* muted red hover */
     --font-heading: "DM Serif Display", Georgia, serif;
     --font-body: "Nunito Sans", Arial, sans-serif;
 }
@@ -40,7 +45,7 @@ a:focus {
 
 /* Visible keyboard focus everywhere */
 :focus-visible {
-    outline: 3px solid var(--color-accent1);
+    outline: 3px solid var(--color-sage-dark);
     outline-offset: 2px;
 }
 
@@ -57,18 +62,45 @@ a:focus {
     --bs-btn-active-color: #fff;
 }
 
-a, .btn-link {
-    color: #006bb7;
+.btn-secondary {
+    --bs-btn-bg: var(--color-sage-dark);
+    --bs-btn-border-color: var(--color-sage-dark);
+    --bs-btn-hover-bg: var(--color-sage-darker);
+    --bs-btn-hover-border-color: var(--color-sage-darker);
+    --bs-btn-active-bg: var(--color-sage-darker);
+    --bs-btn-active-border-color: var(--color-sage-darker);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
 }
 
-.btn-primary {
-    color: #fff;
-    background-color: #1b6ec2;
-    border-color: #1861ac;
+.btn-danger {
+    --bs-btn-bg: var(--color-danger);
+    --bs-btn-border-color: var(--color-danger);
+    --bs-btn-hover-bg: var(--color-danger-dark);
+    --bs-btn-hover-border-color: var(--color-danger-dark);
+    --bs-btn-active-bg: var(--color-danger-dark);
+    --bs-btn-active-border-color: var(--color-danger-dark);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.btn-link {
+    --bs-btn-color: var(--color-primary);
+    --bs-btn-hover-color: #3d332e;
+    --bs-btn-active-color: #2b2420;
+    color: var(--color-primary);
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white,
+                0 0 0 0.25rem var(--color-sage-dark);
 }
 
 .content {
@@ -119,33 +151,19 @@ h1:focus {
     text-align: start;
 }
 
-/* ----- Landing page ----- */
-.hero {
-    max-width: 1000px;
-    margin: 0 auto 1.5rem;
-    border-radius: 0.75rem;
-    overflow: hidden;
-    /* rounds the image's corners */
-    border-bottom: 6px solid var(--color-accent3);
+/* ----- Book Card Grid ----- */
+.book-card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1.25rem;
+    margin: 1rem 0 2rem;
 }
 
-.hero-image {
-    display: block;
-    /* removes the small gap under inline images */
-    width: 100%;
-    height: auto;
-}
-
-.next-meeting {
-    max-width: 40rem;
-    margin: 0 auto 2rem;
-    padding: 1.5rem 2rem;
-    background-color: #fff;
-    border: 6px solid var(--color-accent1);
-    border-radius: 0.5rem;
-    box-shadow: 0 2px 8px rgba(81, 68, 62, 0.12);
-}
-
-.next-meeting h2 {
-    margin-top: 0;
+/* ----- Hosting Card Container ----- */
+.hosting-card-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    max-width: 700px;
+    margin: 1rem auto 2rem;
 }
