@@ -1,0 +1,200 @@
+.delete-book-page {
+    max-width: 720px;
+    margin: 0 auto 3rem;
+    padding: 0 1rem;
+    font-family: var(--font-body);
+    color: var(--color-primary);
+}
+
+/* Header */
+.delete-header {
+    text-align: center;
+    padding-bottom: 1rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 2px solid var(--color-accent3);
+}
+
+.delete-eyebrow {
+    margin: 0 0 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent1);
+}
+
+.delete-title {
+    margin: 0 auto;
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+}
+
+/* Card */
+.delete-card {
+    background-color: #ffffff;
+    border: 1px solid var(--color-accent3);
+    border-top: 5px solid var(--color-accent2);
+    border-radius: 0.65rem;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 2px 8px rgba(81, 68, 62, 0.1);
+}
+
+.delete-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid #e6e1d8;
+}
+
+.delete-card-header h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+}
+
+.status-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+}
+
+.status-pill--available {
+    background-color: rgba(198, 164, 126, 0.24);
+    color: var(--color-primary);
+    border: 1px solid var(--color-accent3);
+}
+
+.status-pill--selected {
+    background-color: rgba(121, 139, 116, 0.22);
+    color: var(--color-primary);
+    border: 1px solid var(--color-accent1);
+}
+
+.loading-state {
+    margin: 0;
+    color: var(--color-primary);
+    opacity: 0.8;
+}
+
+/* Metadata rows */
+.detail-list {
+    margin: 0 0 1.25rem;
+}
+
+.detail-term {
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-primary);
+    opacity: 0.85;
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px solid #ece7df;
+}
+
+.detail-value {
+    margin: 0;
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px solid #ece7df;
+    color: var(--color-primary);
+}
+
+.detail-value--title {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.detail-list dt:last-of-type,
+.detail-list dd:last-of-type {
+    border-bottom: none;
+}
+
+/* Selected-book notice & confirmation prompt */
+.blocked-notice {
+    padding: 0.85rem 1rem;
+    background-color: rgba(198, 164, 126, 0.22);
+    border: 1px solid var(--color-accent3);
+    border-left: 4px solid var(--color-accent2);
+    border-radius: 0.45rem;
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.confirm-box {
+    padding: 1rem 1.1rem;
+    background-color: rgba(198, 139, 131, 0.14);
+    border: 1px solid var(--color-accent2);
+    border-radius: 0.45rem;
+}
+
+.confirm-prompt {
+    margin: 0 0 0.9rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* Actions */
+.delete-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.btn.btn-danger.btn-delete {
+    background-color: #9e3b33;
+    border-color: #9e3b33;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-weight: 700;
+    padding: 0.48rem 1.15rem;
+    border-radius: 0.45rem;
+}
+
+.btn.btn-danger.btn-delete:hover,
+.btn.btn-danger.btn-delete:focus {
+    background-color: #7d2d27;
+    border-color: #7d2d27;
+    color: #ffffff;
+}
+
+.action-sep {
+    color: var(--color-accent3);
+}
+
+.back-link {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.back-link:hover,
+.back-link:focus {
+    color: var(--color-accent1);
+    text-decoration-thickness: 2px;
+}
+
+@media (max-width: 575.98px) {
+    .delete-card {
+        padding: 1.15rem 1.1rem;
+    }
+
+    .detail-term {
+        border-bottom: none;
+        padding-bottom: 0.15rem;
+    }
+
+    .detail-value {
+        padding-top: 0.15rem;
+        padding-bottom: 0.75rem;
+    }
+}

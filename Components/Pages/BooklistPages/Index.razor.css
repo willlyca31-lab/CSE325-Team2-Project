@@ -1,0 +1,234 @@
+/* Booklist page */
+.booklist-page {
+    max-width: 1040px;
+    margin: 0 auto 3rem;
+    padding: 0 1rem;
+    font-family: var(--font-body);
+    color: var(--color-primary);
+}
+
+/* Header */
+.booklist-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--color-accent3);
+}
+
+.booklist-eyebrow {
+    margin: 0 0 0.15rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.booklist-title {
+    margin: 0;
+    text-align: left;
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+}
+
+/* Override late Bootstrap rules in app.css for the primary CTA */
+.btn.btn-primary.btn-recommend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.55rem 1.05rem;
+    border-radius: 0.45rem;
+    box-shadow: 0 2px 6px rgba(81, 68, 62, 0.14);
+}
+
+.btn.btn-primary.btn-recommend:hover,
+.btn.btn-primary.btn-recommend:focus {
+    background-color: #3d332e;
+    border-color: #3d332e;
+    color: #ffffff;
+}
+
+/* Filter bar */
+.filter-panel {
+    background-color: var(--color-accent2);
+    border-radius: 0.5rem;
+    padding: 0.9rem 1.15rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(81, 68, 62, 0.08);
+}
+
+.filter-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-width: 28rem;
+    margin: 0;
+    font-weight: 700;
+    color: black;
+}
+
+.filter-input.form-control {
+    background-color: var(--color-background);
+    border-color: #cfc6ba;
+    color: var(--color-primary);
+}
+
+.filter-input.form-control:focus {
+    background-color: #ffffff;
+    border-color: var(--color-accent1);
+    box-shadow: 0 0 0 0.2rem rgba(121, 139, 116, 0.25);
+}
+
+/* Sections */
+.book-section {
+    margin-bottom: 2.25rem;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+}
+
+.section-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+}
+
+.section-tag--available {
+    background-color: rgba(121, 139, 116, 0.2);
+    color: var(--color-primary);
+    border: 1px solid var(--color-accent1);
+}
+
+.section-tag--selected {
+    background-color: rgba(198, 164, 126, 0.25);
+    color: var(--color-primary);
+    border: 1px solid var(--color-accent3);
+}
+
+/* QuickGrid card & table */
+.grid-card {
+    background-color: #ffffff;
+    border: 1px solid #d8d1c7;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(81, 68, 62, 0.08);
+    overflow-x: auto;
+    margin-bottom: 0.65rem;
+}
+
+::deep .book-grid.table {
+    margin-bottom: 0;
+    color: var(--color-primary);
+}
+
+::deep .book-grid thead th {
+    background-color: #b0beac;
+    color: black;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid var(--color-accent1);
+    padding: 0.75rem 0.9rem;
+}
+
+::deep .book-grid tbody td {
+    padding: 0.72rem 0.9rem;
+    vertical-align: middle;
+    border-color: #e6e1d8;
+}
+
+::deep .book-grid tbody tr:nth-child(even) td {
+    background-color: rgba(242, 243, 244, 0.45);
+}
+
+::deep .book-grid tbody tr:hover td {
+    background-color: rgba(121, 139, 116, 0.12);
+}
+
+/* Row action links */
+.action-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+}
+
+.row-link {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.row-link:hover,
+.row-link:focus {
+    color: var(--color-accent1);
+    text-decoration-thickness: 2px;
+}
+
+.row-link--delete {
+    color: #8f463e;
+}
+
+.row-link--delete:hover,
+.row-link--delete:focus {
+    color: var(--color-accent2);
+}
+
+.row-sep {
+    color: var(--color-accent3);
+}
+
+/* Paginator */
+::deep .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    color: var(--color-primary);
+    font-size: 0.9rem;
+}
+
+::deep .pagination button {
+    background-color: #ffffff;
+    color: var(--color-primary);
+    border: 1px solid var(--color-accent3);
+    border-radius: 0.35rem;
+    padding: 0.3rem 0.65rem;
+    font-weight: 600;
+}
+
+::deep .pagination button:hover:not(:disabled) {
+    background-color: var(--color-accent1);
+    border-color: var(--color-accent1);
+    color: #ffffff;
+}
+
+::deep .pagination button:disabled {
+    opacity: 0.45;
+}

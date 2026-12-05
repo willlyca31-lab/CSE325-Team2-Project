@@ -7,40 +7,62 @@
 
 <PageTitle>Details</PageTitle>
 
-<h1>Details</h1>
+<div class="details-page">
+    <header class="details-header">
+        <p class="details-eyebrow">Book Club Catalog</p>
+        <h1 class="details-title">Details</h1>
+    </header>
 
-<div>
-    <h2>Book</h2>
-    <hr />
-    @if (book is null)
-    {
-        <p><em>Loading...</em></p>
-    }
-    else
-    {
-        <dl class="row">
-            <dt class="col-sm-2">Title</dt>
-            <dd class="col-sm-10">@book.Title</dd>
-            <dt class="col-sm-2">Author</dt>
-            <dd class="col-sm-10">@book.Author</dd>
-            <dt class="col-sm-2">Year Published</dt>
-            <dd class="col-sm-10">@book.PublishYear</dd>
-            <dt class="col-sm-2">Genre</dt>
-            <dd class="col-sm-10">@book.Genre</dd>
-            <dt class="col-sm-2">Selection status</dt>
-            <dd class="col-sm-10">@book.IsSelected</dd>
-            <dt class="col-sm-2">Recommended by</dt>
-            <dd class="col-sm-10">
-                @(book.RecommendedBy is null
-                    ? "Unknown"
-                    : $"{book.RecommendedBy.FirstName} {book.RecommendedBy.LastName}")
-            </dd>
-        </dl>
-        <div>
-            <a href="@($"/books/edit?id={book.Id}")">Edit</a> |
-            <a href="/books">Back to List</a>
+    <section class="details-card" aria-labelledby="book-details-heading">
+        <div class="details-card-header">
+            <h2 id="book-details-heading">Book</h2>
+            @if (book is not null)
+            {
+                <span class="status-pill @(book.IsSelected ? "status-pill--selected" : "status-pill--available")">
+                    @(book.IsSelected ? "Selected" : "Available")
+                </span>
+            }
         </div>
-    }
+
+        @if (book is null)
+        {
+            <p class="loading-state"><em>Loading...</em></p>
+        }
+        else
+        {
+            <dl class="row detail-list">
+                <dt class="col-sm-3 detail-term">Title</dt>
+                <dd class="col-sm-9 detail-value detail-value--title">@book.Title</dd>
+
+                <dt class="col-sm-3 detail-term">Author</dt>
+                <dd class="col-sm-9 detail-value">@book.Author</dd>
+
+                <dt class="col-sm-3 detail-term">Year Published</dt>
+                <dd class="col-sm-9 detail-value">@book.PublishYear</dd>
+
+                <dt class="col-sm-3 detail-term">Genre</dt>
+                <dd class="col-sm-9 detail-value">@book.Genre</dd>
+
+                <dt class="col-sm-3 detail-term">Selection status</dt>
+                <dd class="col-sm-9 detail-value">
+                    @(book.IsSelected ? "Selected" : "Not selected")
+                </dd>
+
+                <dt class="col-sm-3 detail-term">Recommended by</dt>
+                <dd class="col-sm-9 detail-value">
+                    @(book.RecommendedBy is null
+                        ? "Unknown"
+                        : $"{book.RecommendedBy.FirstName} {book.RecommendedBy.LastName}")
+                </dd>
+            </dl>
+
+            <div class="details-actions">
+                <a class="btn btn-primary btn-edit" href="@($"/books/edit?id={book.Id}")">Edit</a>
+                <span class="action-sep" aria-hidden="true">|</span>
+                <a class="back-link" href="/books">Back to List</a>
+            </div>
+        }
+    </section>
 </div>
 
 @code {
