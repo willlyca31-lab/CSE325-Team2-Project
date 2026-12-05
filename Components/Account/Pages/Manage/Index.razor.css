@@ -1,0 +1,134 @@
+/* ========================================
+   My Profile
+   ======================================== */
+
+/* ----- Profile Layout ----- */
+
+.profile-container {
+    max-width: 800px;
+    margin: 1.5rem auto 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+/* ----- Section Panels ----- */
+
+.profile-panel {
+    background-color: #fff;
+    border: 1px solid #d8c8b8;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(81, 68, 62, 0.12);
+    overflow: hidden;
+}
+
+.profile-section-heading {
+    padding: 1.25rem;
+    border-bottom: 1px solid #e6ddd1;
+    text-align: center;
+}
+
+.profile-section-heading h2 {
+    color: inherit;
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.profile-section-body {
+    padding: 1.75rem;
+}
+
+/* ----- Section Heading Colors ----- */
+
+.personal-heading {
+    background-color: #f9eeee;
+    color: var(--color-primary);
+}
+
+.hosting-heading {
+    background-color: #eaf0e8;
+    color: var(--color-sage-dark);
+}
+
+.books-heading {
+    background-color: var(--color-tan-light);
+    color: var(--color-tan-dark);
+}
+
+/* ----- Personal Information ----- */
+
+.profile-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.profile-info-row > div {
+    min-width: 0;
+}
+
+.profile-info-row strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.profile-info-row p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-info-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-sage-dark);
+    flex-shrink: 0;
+}
+
+/* ----- Hosting and Book Cards ----- */
+
+.profile-section-body .hosting-card-container,
+.profile-section-body .book-card-container {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+/* ----- Empty Sections ----- */
+
+.profile-empty-message {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* ----- Section Buttons ----- */
+
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* ----- Mobile Layout ----- */
+
+@media (max-width: 640.98px) {
+    .profile-container {
+        gap: 1.25rem;
+    }
+
+    .profile-section-body {
+        padding: 1.25rem;
+    }
+
+    .profile-section-heading {
+        padding: 1rem;
+    }
+
+    .profile-section-heading h2 {
+        font-size: 1.25rem;
+    }
+
+    .profile-info-row {
+        gap: 0.75rem;
+    }
+}

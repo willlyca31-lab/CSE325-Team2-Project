@@ -13,44 +13,108 @@
 
 <PageTitle>Delete Account</PageTitle>
 
-<StatusMessage Message="@message" />
+<a href="/Account/Manage" class="btn btn-primary mb-3">
+    &larr; Back to Profile
+</a>
 
-<h3>Delete Account</h3>
+<section class="form-panel">
 
-<div class="alert alert-warning" role="alert">
-    <p>
-        <strong>Are you sure you want to delete your account?</strong>
-    </p>
-    <p class="mb-0">
-        This action is permanent and cannot be undone.
-        Your account and personal information will be deleted.
-    </p>
-    <p class="mb-0">
-        Your hosting sign-ups will be removed, and books you've selected will become available to other users.
-    </p>
-    <p class="mb-0">
-        Books you've recommended will remain in the booklist, but will no longer be associated with your account.
-    </p>
-</div>
+    <div class="form-heading">
+        <h1>Delete Account</h1>
+        <p>Confirm your password to delete your account.</p>
+    </div>
 
-<div>
-    <EditForm Model="Input" FormName="delete-user" OnValidSubmit="OnValidSubmitAsync" method="post">
+    <StatusMessage Message="@message" />
+
+    @* Account deletion warning *@
+    <div class="confirmation-warning">
+
+        <div class="confirmation-warning-heading">
+            <svg class="confirmation-warning-icon"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="M21.73 18 13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+            </svg>
+
+            <strong>Are you sure you want to delete your account?</strong>
+        </div>
+
+        <p>
+            <strong>This action is permanent and cannot be undone.</strong>
+            Your account and personal information will be deleted.
+        </p>
+
+        <p>
+            Your hosting sign-ups will be removed, and books selected
+            for upcoming meetings will become available to other members.
+        </p>
+
+        <p>
+            Books you've recommended will remain in the booklist,
+            but will no longer be associated with your account.
+        </p>
+
+    </div>
+
+    <EditForm Model="Input"
+              FormName="delete-user"
+              OnValidSubmit="OnValidSubmitAsync"
+              method="post"
+              class="mt-4">
+
         <DataAnnotationsValidator />
         <ValidationSummary class="text-danger" role="alert" />
+
         @if (requirePassword)
         {
-            <div class="form-floating mb-3">
-                <InputText type="password" @bind-Value="Input.Password" id="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="Please enter your password." />
-                <label for="Input.Password" class="form-label">Password</label>
-                <ValidationMessage For="() => Input.Password" class="text-danger" />
+            <div class="form-field">
+
+                <label for="Input.Password" class="form-label">
+                    Password
+                    <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
+                <InputText type="password"
+                           @bind-Value="Input.Password"
+                           id="Input.Password"
+                           class="form-control"
+                           autocomplete="current-password"
+                           aria-required="true"
+                           placeholder="Enter your current password" />
+
+                <ValidationMessage For="() => Input.Password" />
+
             </div>
+
+            <p class="form-text">
+                <span class="form-required">*</span> Required fields
+            </p>
         }
-        <button class="w-100 btn btn-lg btn-danger" type="submit">Permanently Delete My Account</button>
-        <a href="/Account/Manage" class="w-100 btn btn-outline-secondary mt-2">
-            Cancel
-        </a>
+
+        @* Action buttons *@
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-danger">
+                Permanently Delete My Account
+            </button>
+
+            <a href="/Account/Manage" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </div>
+
     </EditForm>
-</div>
+
+</section>
 
 @code {
     private string? message;

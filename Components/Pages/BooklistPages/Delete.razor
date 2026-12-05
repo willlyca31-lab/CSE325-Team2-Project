@@ -5,56 +5,243 @@
 @inject IDbContextFactory<ApplicationDbContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Delete</PageTitle>
+<PageTitle>Delete Book</PageTitle>
 
-<h1>Delete</h1>
+<a href="/books" class="btn btn-primary mb-3">
+    &larr; Back to Books
+</a>
 
-<div>
-    <h2>Book</h2>
-    <hr />
+<section class="form-panel">
+
     @if (book is null)
     {
+        <h1>Delete Book</h1>
         <p><em>Loading...</em></p>
     }
     else
     {
-        <dl class="row">
-            <dt class="col-sm-2">Title</dt>
-            <dd class="col-sm-10">@book.Title</dd>
-        </dl>
-        <dl class="row">
-            <dt class="col-sm-2">Author</dt>
-            <dd class="col-sm-10">@book.Author</dd>
-        </dl>
-        <dl class="row">
-            <dt class="col-sm-2">Published Year</dt>
-            <dd class="col-sm-10">@book.PublishYear</dd>
-        </dl>
-        <dl class="row">
-            <dt class="col-sm-2">Genre</dt>
-            <dd class="col-sm-10">@book.Genre</dd>
-        </dl>
+        <div class="form-heading">
+            <h1>@book.Title</h1>
+            <p><em>by @book.Author</em></p>
+        </div>
 
+        @* Published year *@
+        <div class="confirmation-info-row">
+
+            <svg class="confirmation-icon"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M16 3v4M8 3v4M3 10h18" />
+
+            </svg>
+
+            <div>
+                <strong>Year Published</strong>
+                <p>@book.PublishYear</p>
+            </div>
+
+        </div>
+
+        @* Genre *@
+        <div class="confirmation-info-row">
+
+            <svg class="confirmation-icon"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M12 7C9 4 5 4 2 5v15c4-1 7-1 10 2 3-3 6-3 10-2V5c-3-1-7-1-10 2Z" />
+                <path d="M12 7v15" />
+
+            </svg>
+
+            <div>
+                <strong>Genre</strong>
+                <p>@book.Genre</p>
+            </div>
+
+        </div>
+
+        @* Selection status *@
+        <div class="confirmation-info-row">
+
+            <svg class="confirmation-icon"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <circle cx="12" cy="12" r="10" />
+                <path d="m8 12 3 3 5-6" />
+
+            </svg>
+
+            <div>
+                <strong>Selection Status</strong>
+                <p>
+                    @(book.IsSelected
+                        ? "Selected for a meeting"
+                        : "Available for selection")
+                </p>
+            </div>
+
+        </div>
+
+        @* Recommended by *@
+        <div class="confirmation-info-row">
+
+            <svg class="confirmation-icon"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+
+            </svg>
+
+            <div>
+                <strong>Recommended By</strong>
+
+                @if (book.RecommendedBy is not null)
+                {
+                    <p>
+                        @book.RecommendedBy.FirstName
+                        @book.RecommendedBy.LastName
+                    </p>
+                }
+                else
+                {
+                    <p>Unknown</p>
+                }
+            </div>
+
+        </div>
+
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="alert alert-danger" role="alert">
+                @errorMessage
+            </div>
+        }
+
+        @* Deletion warning *@
+        <div class="confirmation-warning">
+
+            <div class="confirmation-warning-heading">
+
+                <svg class="confirmation-warning-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M21.73 18 13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                    <path d="M12 9v4" />
+                    <path d="M12 17h.01" />
+
+                </svg>
+
+                @if (book.IsSelected)
+                {
+                    <strong>This book cannot be deleted.</strong>
+                }
+                else
+                {
+                    <strong>
+                        Are you sure you want to delete this book?
+                    </strong>
+                }
+
+            </div>
+
+            @if (book.IsSelected)
+            {
+                <p>
+                    This book has been selected for a meeting,
+                    so it can't be deleted.
+                </p>
+            }
+            else
+            {
+                <p>
+                    This action is permanent and cannot be undone.
+                </p>
+
+                <p>
+                    This book will be removed from the Novel Gatherings
+                    recommended books list.
+                </p>
+            }
+
+        </div>
+
+        @* Action buttons *@
         @if (book.IsSelected)
         {
-            <div class="alert alert-warning" role="alert">
-                This book has been selected for a meeting, so it can't be deleted.
+            <div class="form-actions">
+                <a href="@($"/books/details?id={Id}")"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
             </div>
-            <a href="/books">Back to List</a>
         }
         else
         {
-            <p>Are you sure you want to delete this book?</p>
-            <EditForm method="post" Model="book" OnValidSubmit="DeleteBook" FormName="delete" Enhance>
-                <button type="submit" class="btn btn-danger">Delete</button> |
-                <a href="/books">Back to List</a>
+            <EditForm method="post"
+                      Model="book"
+                      OnValidSubmit="DeleteBook"
+                      FormName="delete"
+                      Enhance>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="btn btn-danger">
+                        Delete Book
+                    </button>
+
+                    <a href="@($"/books/details?id={Id}")"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
             </EditForm>
         }
     }
-</div>
+
+</section>
 
 @code {
     private Book? book;
+    private string? errorMessage;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }
@@ -62,7 +249,10 @@
     protected override async Task OnInitializedAsync()
     {
         using var context = DbFactory.CreateDbContext();
-        book = await context.Books.FirstOrDefaultAsync(b => b.Id == Id);
+
+        book = await context.Books
+            .Include(b => b.RecommendedBy)
+            .FirstOrDefaultAsync(b => b.Id == Id);
 
         if (book is null)
         {
@@ -72,16 +262,42 @@
 
     private async Task DeleteBook()
     {
+        //Clear previous deletion errors
+        errorMessage = null;
+
+        using var context = DbFactory.CreateDbContext();
+
+        // Retrieve the latest book information before deleting.
+        book = await context.Books
+            .Include(b => b.RecommendedBy)
+            .FirstOrDefaultAsync(b => b.Id == Id);
+
+        if (book is null)
+        {
+            NavigationManager.NotFound();
+            return;
+        }
+
         // Never delete a book that's been selected for a meeting,
         // even if the form was submitted some other way.
-        if (book is null || book.IsSelected)
+        if (book.IsSelected)
         {
             return;
         }
 
-        using var context = DbFactory.CreateDbContext();
-        context.Books.Remove(book);
-        await context.SaveChangesAsync();
-        NavigationManager.NavigateTo("/books");
+        try
+        {
+            context.Books.Remove(book);
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            errorMessage = "This book could not be deleted. "
+                + "It may have been selected for a meeting.";
+            return;
+        }
+        
+        //Re-route to book list
+        NavigationManager.NavigateTo("/books");        
     }
 }

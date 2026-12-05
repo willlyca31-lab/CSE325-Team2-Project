@@ -10,49 +10,188 @@
 
 <h1>Book List</h1>
 
-<div>
-    <label>
-        Search by title:
-        <input type="search" @bind="titleFilter" @bind:event="oninput" @bind:after="RefreshGrids" />
-    </label>
-</div>
-
-<p>
-    <a href="books/create">Recommend a new book for the list</a>
+<p class="book-list-intro">
+    Explore recommended books and selections for our book club meetings.
 </p>
 
-<h2>Available to select</h2>
+@* Search and recommendation button *@
+<div class="book-list-toolbar">
 
-<QuickGrid @ref="availableGrid" Class="table" ItemsProvider="availableProvider" Pagination="availablePagination">
-    <PropertyColumn Property="book => book.Title" Sortable="true" IsDefaultSortColumn="true" />
-    <PropertyColumn Property="book => book.Author" Sortable="true" />
-    <PropertyColumn Property="book => book.PublishYear" Title="Year" Sortable="true" />
-    <PropertyColumn Property="book => book.Genre" Sortable="true" />
+    <div class="book-search">
 
-    <TemplateColumn Context="book">
-        <a href="@($"books/edit?id={book.Id}")">Edit</a> |
-        <a href="@($"books/details?id={book.Id}")">Details</a> |
-        <a href="@($"books/delete?id={book.Id}")">Delete</a>
-    </TemplateColumn>
-</QuickGrid>
+        <label for="book-search" class="form-label">
+            Search by title
+        </label>
 
-<Paginator State="availablePagination" />
+        <div class="search-input-wrapper">
 
-<h2>Already selected</h2>
+            <svg class="search-icon"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+            </svg>
 
-<QuickGrid @ref="selectedGrid" Class="table" ItemsProvider="selectedProvider" Pagination="selectedPagination">
-    <PropertyColumn Property="book => book.Title" Sortable="true" IsDefaultSortColumn="true" />
-    <PropertyColumn Property="book => book.Author" Sortable="true" />
-    <PropertyColumn Property="book => book.PublishYear" Title="Year" Sortable="true" />
-    <PropertyColumn Property="book => book.Genre" Sortable="true" />
+            <input type="search"
+                   id="book-search"
+                   class="form-control"
+                   placeholder="Search books..."
+                   @bind="titleFilter"
+                   @bind:event="oninput"
+                   @bind:after="RefreshGrids" />
 
-    <TemplateColumn Context="book">
-        <a href="@($"books/edit?id={book.Id}")">Edit</a> |
-        <a href="@($"books/details?id={book.Id}")">Details</a>
-    </TemplateColumn>
-</QuickGrid>
+        </div>
 
-<Paginator State="selectedPagination" />
+    </div>
+
+    <a href="books/create" class="btn btn-primary recommend-button">
+
+        <svg class="recommend-icon"
+             xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+        </svg>
+
+        Recommend a Book
+
+    </a>
+
+</div>
+
+@* Available books *@
+<section class="book-list-section" aria-labelledby="available-heading">
+
+    <h2 id="available-heading">Available to Select</h2>
+
+    <div class="book-table-panel">
+
+        <div class="book-table-scroll">
+
+            <QuickGrid @ref="availableGrid"
+                       Class="book-table"
+                       ItemsProvider="availableProvider"
+                       Pagination="availablePagination">
+
+                <PropertyColumn Property="book => book.Title"
+                                Sortable="true"
+                                IsDefaultSortColumn="true"
+                                Class="book-title-column" />
+
+                <PropertyColumn Property="book => book.Author"
+                                Sortable="true" />
+
+                <PropertyColumn Property="book => book.PublishYear"
+                                Title="Year"
+                                Sortable="true" />
+
+                <PropertyColumn Property="book => book.Genre"
+                                Sortable="true" />
+
+                <TemplateColumn Context="book" Title="Actions">
+
+                    <div class="book-row-actions">
+
+                        <a href="@($"books/edit?id={book.Id}")"
+                           aria-label="@($"Edit {book.Title}")">
+                            Edit
+                        </a>
+
+                        <a href="@($"books/details?id={book.Id}")"
+                           aria-label="@($"View details for {book.Title}")">
+                            Details
+                        </a>
+
+                        <a href="@($"books/delete?id={book.Id}")"
+                           class="book-delete-link"
+                           aria-label="@($"Delete {book.Title}")">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </TemplateColumn>
+
+            </QuickGrid>
+
+        </div>
+
+        <div class="book-pagination">
+            <Paginator State="availablePagination" />
+        </div>
+
+    </div>
+
+</section>
+
+@* Already selected books *@
+<section class="book-list-section" aria-labelledby="selected-heading">
+
+    <h2 id="selected-heading">Already Selected</h2>
+
+    <div class="book-table-panel">
+
+        <div class="book-table-scroll">
+
+            <QuickGrid @ref="selectedGrid"
+                       Class="book-table"
+                       ItemsProvider="selectedProvider"
+                       Pagination="selectedPagination">
+
+                <PropertyColumn Property="book => book.Title"
+                                Sortable="true"
+                                IsDefaultSortColumn="true"
+                                Class="book-title-column" />
+
+                <PropertyColumn Property="book => book.Author"
+                                Sortable="true" />
+
+                <PropertyColumn Property="book => book.PublishYear"
+                                Title="Year"
+                                Sortable="true" />
+
+                <PropertyColumn Property="book => book.Genre"
+                                Sortable="true" />
+
+                <TemplateColumn Context="book" Title="Actions">
+
+                    <div class="book-row-actions">
+
+                        <a href="@($"books/edit?id={book.Id}")"
+                           aria-label="@($"Edit {book.Title}")">
+                            Edit
+                        </a>
+
+                        <a href="@($"books/details?id={book.Id}")"
+                           aria-label="@($"View details for {book.Title}")">
+                            Details
+                        </a>
+
+                    </div>
+
+                </TemplateColumn>
+
+            </QuickGrid>
+
+        </div>
+
+        <div class="book-pagination">
+            <Paginator State="selectedPagination" />
+        </div>
+
+    </div>
+
+</section>
 
 @code {
     // Two QuickGrids - one for available books and one for books that have already been selected

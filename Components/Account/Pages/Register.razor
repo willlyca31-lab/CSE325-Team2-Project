@@ -10,108 +10,283 @@
 @inject ILogger<Register> Logger
 @inject IdentityRedirectManager RedirectManager
 
-<PageTitle>Register</PageTitle>
+<PageTitle>Register | Novel Gatherings</PageTitle>
 
-<h1>Register</h1>
+<section class="auth-panel">
 
-<div class="row">
-    <div class="col-lg-6">
+    @* Branded header *@
+    <div class="auth-header">
+
+        <svg class="auth-brand-icon"
+             xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+            <path d="M12 7C9 4 5 4 2 5v15c4-1 7-1 10 2 3-3 6-3 10-2V5c-3-1-7-1-10 2Z" />
+            <path d="M12 7v15" />
+        </svg>
+
+        <h1>Novel Gatherings</h1>
+
+        <p>Good books. Great conversations. Wonderful company.</p>
+
+    </div>
+
+    @* Registration form *@
+    <div class="auth-body">
+
+        <div class="form-heading">
+            <h2 style="color: var(--color-tan-dark); margin: 0;">
+                Create an Account
+            </h2>
+        </div>
+
         <StatusMessage Message="@Message" />
-        <EditForm Model="Input" method="post" OnValidSubmit="RegisterUser" FormName="register">
+
+        <EditForm Model="Input"
+                  method="post"
+                  OnValidSubmit="RegisterUser"
+                  FormName="register">
+
             <DataAnnotationsValidator />
-            <h2>Create a new account.</h2>
-            <hr />            
 
-    <div class="form-floating mb-3">
-        <InputText @bind-Value="Input.FirstName"
-                id="Input.FirstName"
-                class="form-control"
-                autocomplete="given-name"
-                placeholder="First name" />
-        <label for="Input.FirstName">First Name</label>
-        <ValidationMessage For="() => Input.FirstName" class="text-danger" />
-    </div>
+            @* First and last name *@
+            <div class="form-row-two">
 
-    <div class="form-floating mb-3">
-        <InputText @bind-Value="Input.LastName"
-                id="Input.LastName"
-                class="form-control"
-                autocomplete="family-name"
-                placeholder="Last name" />
-        <label for="Input.LastName">Last Name</label>
-        <ValidationMessage For="() => Input.LastName" class="text-danger" />
-    </div>
+                <div class="form-field">
 
-    <div class="form-floating mb-3">
-        <InputText @bind-Value="Input.StreetAddress"
-                id="Input.StreetAddress"
-                class="form-control"
-                autocomplete="street-address"
-                placeholder="Street address" />
-        <label for="Input.StreetAddress">Street Address</label>
-        <ValidationMessage For="() => Input.StreetAddress" class="text-danger" />
-    </div>
+                    <label for="Input.FirstName" class="form-label">
+                        First Name
+                        <span class="form-required" aria-hidden="true">*</span>
+                    </label>
 
-    <div class="form-floating mb-3">
-        <InputText @bind-Value="Input.City"
-                id="Input.City"
-                class="form-control"
-                autocomplete="address-level2"
-                placeholder="City" />
-        <label for="Input.City">City</label>
-        <ValidationMessage For="() => Input.City" class="text-danger" />
-    </div>
+                    <InputText @bind-Value="Input.FirstName"
+                               id="Input.FirstName"
+                               class="form-control"
+                               autocomplete="given-name"
+                               aria-required="true"
+                               placeholder="First name" />
 
-    <div class="form-floating mb-3">
-        <InputText @bind-Value="Input.State"
-                id="Input.State"
-                class="form-control"
-                autocomplete="address-level1"
-                placeholder="State" />
-        <label for="Input.State">State</label>
-        <ValidationMessage For="() => Input.State" class="text-danger" />
-    </div>
+                    <ValidationMessage For="() => Input.FirstName" />
 
-    <div class="form-floating mb-3">
-        <InputText @bind-Value="Input.ZipCode"
-                id="Input.ZipCode"
-                class="form-control"
-                autocomplete="postal-code"
-                placeholder="ZIP code" />
-        <label for="Input.ZipCode">ZIP Code</label>
-        <ValidationMessage For="() => Input.ZipCode" class="text-danger" />
-    </div>
+                </div>
 
-    <div class="form-floating mb-3">
-        <InputText @bind-Value="Input.PhoneNumber"
-                id="Input.PhoneNumber"
-                type="tel"
-                class="form-control"
-                autocomplete="tel"
-                placeholder="Phone number" />
-        <label for="Input.PhoneNumber">Phone Number (Optional)</label>
-        <ValidationMessage For="() => Input.PhoneNumber" class="text-danger" />
-    </div>
+                <div class="form-field">
 
-            <div class="form-floating mb-3">
-                <InputText @bind-Value="Input.Email" id="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                <label for="Input.Email">Email</label>
-                <ValidationMessage For="() => Input.Email" class="text-danger" />
+                    <label for="Input.LastName" class="form-label">
+                        Last Name
+                        <span class="form-required" aria-hidden="true">*</span>
+                    </label>
+
+                    <InputText @bind-Value="Input.LastName"
+                               id="Input.LastName"
+                               class="form-control"
+                               autocomplete="family-name"
+                               aria-required="true"
+                               placeholder="Last name" />
+
+                    <ValidationMessage For="() => Input.LastName" />
+
+                </div>
+
             </div>
-            <div class="form-floating mb-3">
-                <InputText type="password" @bind-Value="Input.Password" id="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label for="Input.Password">Password</label>
-                <ValidationMessage For="() => Input.Password" class="text-danger" />
+
+            @* Email *@
+            <div class="form-field">
+
+                <label for="Input.Email" class="form-label">
+                    Email
+                    <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
+                <InputText type="email"
+                           @bind-Value="Input.Email"
+                           id="Input.Email"
+                           class="form-control"
+                           autocomplete="username"
+                           aria-required="true"
+                           placeholder="name@example.com" />
+
+                <ValidationMessage For="() => Input.Email" />
+
             </div>
-            <div class="form-floating mb-3">
-                <InputText type="password" @bind-Value="Input.ConfirmPassword" id="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label for="Input.ConfirmPassword">Confirm Password</label>
-                <ValidationMessage For="() => Input.ConfirmPassword" class="text-danger" />
+
+            @* Phone number *@
+            <div class="form-field">
+
+                <label for="Input.PhoneNumber" class="form-label">
+                    Phone Number
+                </label>
+
+                <InputText type="tel"
+                           @bind-Value="Input.PhoneNumber"
+                           id="Input.PhoneNumber"
+                           class="form-control"
+                           autocomplete="tel"
+                           placeholder="(202) 555-0147" />
+
+                <ValidationMessage For="() => Input.PhoneNumber" />
+
             </div>
-            <button type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
+
+            @* Street address *@
+            <div class="form-field">
+
+                <label for="Input.StreetAddress" class="form-label">
+                    Street Address
+                    <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
+                <InputText @bind-Value="Input.StreetAddress"
+                           id="Input.StreetAddress"
+                           class="form-control"
+                           autocomplete="street-address"
+                           aria-required="true"
+                           placeholder="Street address" />
+
+                <ValidationMessage For="() => Input.StreetAddress" />
+
+            </div>
+
+            @* City, state, and ZIP code *@
+            <div class="form-row-address">
+
+                <div class="form-field">
+
+                    <label for="Input.City" class="form-label">
+                        City
+                        <span class="form-required" aria-hidden="true">*</span>
+                    </label>
+
+                    <InputText @bind-Value="Input.City"
+                               id="Input.City"
+                               class="form-control"
+                               autocomplete="address-level2"
+                               aria-required="true"
+                               placeholder="City" />
+
+                    <ValidationMessage For="() => Input.City" />
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="Input.State" class="form-label">
+                        State
+                        <span class="form-required" aria-hidden="true">*</span>
+                    </label>
+
+                    <InputText @bind-Value="Input.State"
+                               id="Input.State"
+                               class="form-control"
+                               autocomplete="address-level1"
+                               aria-required="true"
+                               placeholder="State" />
+
+                    <ValidationMessage For="() => Input.State" />
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="Input.ZipCode" class="form-label">
+                        ZIP Code
+                        <span class="form-required" aria-hidden="true">*</span>
+                    </label>
+
+                    <InputText @bind-Value="Input.ZipCode"
+                               id="Input.ZipCode"
+                               class="form-control"
+                               autocomplete="postal-code"
+                               aria-required="true"
+                               placeholder="ZIP code" />
+
+                    <ValidationMessage For="() => Input.ZipCode" />
+
+                </div>
+
+            </div>
+
+            <hr style="border-color: #e6ddd1; opacity: 1;" />
+
+            @* Password *@
+            <div class="form-field">
+
+                <label for="Input.Password" class="form-label">
+                    Password
+                    <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
+                <InputText type="password"
+                           @bind-Value="Input.Password"
+                           id="Input.Password"
+                           class="form-control"
+                           autocomplete="new-password"
+                           aria-required="true"
+                           aria-describedby="passwordRequirements"
+                           placeholder="Enter your password" />
+
+                <ValidationMessage For="() => Input.Password" />
+
+            </div>
+
+            @* Confirm password *@
+            <div class="form-field">
+
+                <label for="Input.ConfirmPassword" class="form-label">
+                    Confirm Password
+                    <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
+                <InputText type="password"
+                           @bind-Value="Input.ConfirmPassword"
+                           id="Input.ConfirmPassword"
+                           class="form-control"
+                           autocomplete="new-password"
+                           aria-required="true"
+                           placeholder="Re-enter your password" />
+
+                <ValidationMessage For="() => Input.ConfirmPassword" />
+
+            </div>
+
+            @* Form instructions *@
+            <p class="form-text">
+                <span class="form-required">*</span> Required fields
+            </p>
+
+            <p class="form-text" id="passwordRequirements">
+                <strong>Password requirements:</strong>
+                Your password must contain at least 6 characters,
+                including an uppercase letter, a lowercase letter,
+                a number, and a special character.
+            </p>
+
+            <button type="submit"
+                    class="w-100 btn btn-secondary auth-submit">
+                Create Account
+            </button>
+
         </EditForm>
+
+        @* Return to login *@
+        <div class="auth-footer">
+
+            <p>Already have an account?</p>
+
+            <a href="/Account/Login" class="btn btn-primary">
+                Log In
+            </a>
+
+        </div>
+
     </div>
-</div>
+
+</section>
 
 @code {
     private IEnumerable<IdentityError>? identityErrors;
@@ -230,6 +405,7 @@
         [Display(Name = "Password")]
         public string Password { get; set; } = "";
 
+        [Required]
         [DataType(DataType.Password)]
         [Display(Name = "Confirm password")]
         [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]

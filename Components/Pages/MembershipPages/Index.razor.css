@@ -1,0 +1,135 @@
+/* ========================================
+   Membership List
+   ======================================== */
+
+/* ----- Introduction ----- */
+
+.membership-intro {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* ----- Registered Member Count ----- */
+
+.member-count-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 2rem;
+    padding: 1rem 1.5rem;
+    background-color: #fff;
+    border: 1px solid #d8c8b8;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 6px rgba(81, 68, 62, 0.12);
+}
+
+.member-icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background-color: #eaf0e8;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.member-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-sage-dark);
+}
+
+.member-count {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--color-tan-dark);
+    line-height: 1;
+}
+
+.member-count-label {
+    font-weight: 600;
+}
+
+/* ----- Membership Table ----- */
+
+.membership-table-container {
+    background-color: #fff;
+    border: 1px solid #d8c8b8;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 6px rgba(81, 68, 62, 0.12);
+    margin-bottom: 2rem;
+}
+
+.membership-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--color-primary);
+    text-align: left;
+}
+
+/* Table heading */
+
+.membership-table thead {
+    background-color: var(--color-sage-dark);
+    color: #fff;
+}
+
+.membership-table th {
+    padding: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Table rows */
+
+.membership-table td {
+    padding: 1rem;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.membership-table tbody tr:nth-child(odd) {
+    background-color: #fff;
+}
+
+.membership-table tbody tr:nth-child(even) {
+    background-color: #f9eeee;
+}
+
+.membership-table tbody tr:not(:last-child) {
+    border-bottom: 1px solid #e6ddd1;
+}
+
+.member-name {
+    font-weight: 600;
+}
+
+/* ----- Mobile Layout ----- */
+
+@media (max-width: 640.98px) {
+    .member-count-card {
+        padding: 0.75rem 1rem;
+        gap: 0.5rem;
+    }
+
+    .member-count {
+        font-size: 1.75rem;
+    }
+
+    .member-count-label {
+        font-size: 0.9rem;
+    }
+
+    .membership-table {
+        min-width: 540px;
+    }
+
+    .membership-table th,
+    .membership-table td {
+        padding: 0.75rem;
+    }
+}

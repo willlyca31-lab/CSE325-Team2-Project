@@ -9,46 +9,124 @@
 @inject ILogger<Login> Logger
 @inject IdentityRedirectManager RedirectManager
 
-<PageTitle>Log in</PageTitle>
+<PageTitle>Log In | Novel Gatherings</PageTitle>
 
-<h1>Log in</h1>
-<div class="row">
-    <div class="col-lg-6">
-        <section>
-            <StatusMessage Message="@errorMessage" />
-            <EditForm Model="Input" method="post" OnValidSubmit="LoginUser" FormName="login">
-                <DataAnnotationsValidator />
-                <h2>Welcome Back!</h2>
-                <hr />
-                <ValidationSummary class="text-danger" role="alert" />
-                <div class="form-floating mb-3">
-                    <InputText @bind-Value="Input.Email" id="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                    <label for="Input.Email" class="form-label">Email</label>
-                    <ValidationMessage For="() => Input.Email" class="text-danger" />
-                </div>
-                <div class="form-floating mb-3">
-                    <InputText type="password" @bind-Value="Input.Password" id="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
-                    <label for="Input.Password" class="form-label">Password</label>
-                    <ValidationMessage For="() => Input.Password" class="text-danger" />
-                </div>
-                <div class="checkbox mb-3">
-                    <label class="form-label">
-                        <InputCheckbox @bind-Value="Input.RememberMe" class="darker-border-checkbox form-check-input" />
-                        Remember me
-                    </label>
-                </div>
-                <div>
-                    <button type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>
-                </div>                
-                <div>
-                    <p>
-                        <a href="/Account/Register">Register as a new user</a>
-                    </p>
-                </div>
-            </EditForm>
-        </section>
+<section class="auth-panel login-panel">
+
+    @* Branded header *@
+    <div class="auth-header">
+
+        <svg class="auth-brand-icon"
+             xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+            <path d="M12 7C9 4 5 4 2 5v15c4-1 7-1 10 2 3-3 6-3 10-2V5c-3-1-7-1-10 2Z" />
+            <path d="M12 7v15" />
+        </svg>
+
+        <h1>Novel Gatherings</h1>
+
+        <p>Good books. Great conversations. Wonderful company.</p>
+
     </div>
-</div>
+
+    @* Login form *@
+    <div class="auth-body">
+
+        <h2 class="visually-hidden">Log In</h2>
+
+        <StatusMessage Message="@errorMessage" />
+
+        <EditForm Model="Input"
+                  method="post"
+                  OnValidSubmit="LoginUser"
+                  FormName="login">
+
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert" />
+
+            @* Email *@
+            <div class="form-field">
+
+                <label for="Input.Email" class="form-label">
+                    Email
+                    <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
+                <InputText type="email"
+                           @bind-Value="Input.Email"
+                           id="Input.Email"
+                           class="form-control"
+                           autocomplete="username"
+                           aria-required="true"
+                           placeholder="Enter your email address" />
+
+                <ValidationMessage For="() => Input.Email" />
+
+            </div>
+
+            @* Password *@
+            <div class="form-field">
+
+                <label for="Input.Password" class="form-label">
+                    Password
+                    <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
+                <InputText type="password"
+                           @bind-Value="Input.Password"
+                           id="Input.Password"
+                           class="form-control"
+                           autocomplete="current-password"
+                           aria-required="true"
+                           placeholder="Enter your password" />
+
+                <ValidationMessage For="() => Input.Password" />
+
+            </div>
+
+            @* Remember me *@
+            <div class="form-check mb-3">
+
+                <InputCheckbox @bind-Value="Input.RememberMe"
+                               id="Input.RememberMe"
+                               class="darker-border-checkbox form-check-input" />
+
+                <label for="Input.RememberMe" class="form-check-label">
+                    Remember me
+                </label>
+
+            </div>
+
+            <p class="form-text">
+                <span class="form-required">*</span> Required fields
+            </p>
+
+            <button type="submit" class="w-100 btn btn-secondary auth-submit">
+                Log In
+            </button>
+
+        </EditForm>
+
+        @* Registration link *@
+        <div class="auth-footer">
+
+            <p>New to Novel Gatherings?</p>
+
+            <a href="/Account/Register" class="btn btn-primary">
+                Create an Account
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
 
 @code {
     private string? errorMessage;
