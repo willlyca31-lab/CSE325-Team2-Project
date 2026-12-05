@@ -103,7 +103,9 @@
     {
         using var context = DbFactory.CreateDbContext();
         context.Attach(Book!).State = EntityState.Modified;
+        //Prevent modification of RecommendedByUserId and IsSelected properties in this form
         context.Entry(Book!).Property(b => b.RecommendedByUserId).IsModified = false;
+        context.Entry(Book!).Property(b => b.IsSelected).IsModified = false;
 
         try
         {
