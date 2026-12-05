@@ -2,17 +2,23 @@
 using CSE325_Team2_Project.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 
 namespace CSE325_Team2_Project.Data;
 
 // Main database context for Novel Gatherings.
 // Extends ASP.NET Core Identity to manage application users.
-public class ApplicationDbContext(
-    DbContextOptions<ApplicationDbContext> options)
-    : IdentityDbContext<ApplicationUser>(options)
+// public class ApplicationDbContext(
+//     DbContextOptions<ApplicationDbContext> options)
+//     : IdentityDbContext<ApplicationUser>(options)
+public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+    : IdentityDbContext<ApplicationUser>(options), IDataProtectionKeyContext
 {
+    // Stores ASP.NET Core's encryption keys so logins survive redeploys
+    public DbSet<DataProtectionKey> DataProtectionKeys { get; set; } = default!;
+
     // Stores all books registered in the application.
-    public DbSet<Book> Books { get; set; } = default!;  
+    public DbSet<Book> Books { get; set; } = default!;
 
     // Stores hosting registration requests.
     public DbSet<HostingSignup> HostingSignups { get; set; } = default!;

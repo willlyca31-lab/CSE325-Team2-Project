@@ -1,75 +1,61 @@
 ﻿<div class="navigation-container">
 
+    @* Hidden checkbox that stores whether the mobile menu is open.
+       CSS shows the menu when it's checked, so no C# or JavaScript is needed. *@
+    <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox" aria-label="Toggle navigation menu"
+           aria-controls="main-navigation" />
+
     <div class="brand-row">
         <a class="site-brand" href="">
-            <svg class="brand-icon"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true">
+            <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
                 <path d="M12 7C9 4 5 4 2 5v15c4-1 7-1 10 2
-                        3-3 6-3 10-2V5c-3-1-7-1-10 2Z" />
+                3-3 6-3 10-2V5c-3-1-7-1-10 2Z" />
                 <path d="M12 7v15" />
             </svg>
             Novel Gatherings
         </a>
 
-        <button type="button"
-                class="menu-toggle"
-                aria-label="Toggle navigation menu"
-                aria-expanded="@(menuOpen ? "true" : "false")"
-                aria-controls="main-navigation"
-                @onclick="ToggleMenu">
+        @* The visible hamburger. Clicking a label toggles its checkbox. *@
+        <label for="menu-toggle" class="menu-toggle">
             <span aria-hidden="true">☰</span>
-        </button>
+        </label>
     </div>
 
-    <nav id="main-navigation"
-         class="main-navigation @(menuOpen ? "menu-open" : "")"
-         aria-label="Main navigation">
+    @* Closes the menu after a link is chosen, since Blazor's page
+       navigation doesn't reload the page. *@
+    <nav id="main-navigation" class="main-navigation" aria-label="Main navigation"
+         onclick="document.getElementById('menu-toggle').checked = false">
 
-        <NavLink class="nav-link" href=""
-                 Match="NavLinkMatch.All"
-                 @onclick="CloseMenu">
+        <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
             Home
         </NavLink>
 
-        <NavLink class="nav-link" href="books"
-                 @onclick="CloseMenu">
+        <NavLink class="nav-link" href="books">
             Books
         </NavLink>
 
-        <NavLink class="nav-link" href="memberships"
-                 @onclick="CloseMenu">
+        <NavLink class="nav-link" href="memberships">
             Membership List
         </NavLink>
 
-        <NavLink class="nav-link" href="hosting"
-                 @onclick="CloseMenu">
+        <NavLink class="nav-link" href="hosting">
             Hosting Schedule
         </NavLink>
 
         <AuthorizeView>
             <Authorized>
 
-                <NavLink class="nav-link" href="Account/Manage"
-                         @onclick="CloseMenu">
+                <NavLink class="nav-link" href="Account/Manage">
                     Profile
                 </NavLink>
 
-                <form class="logout-form"
-                      action="Account/Logout"
-                      method="post">
+                <form class="logout-form" action="Account/Logout" method="post">
 
                     <AntiforgeryToken />
 
-                    <input type="hidden"
-                           name="ReturnUrl"
-                           value="Account/Login" />
+                    <input type="hidden" name="ReturnUrl" value="Account/Login" />
 
                     <button type="submit" class="nav-link">
                         Logout
@@ -82,17 +68,3 @@
 
     </nav>
 </div>
-
-@code {
-    private bool menuOpen = false;
-
-    private void ToggleMenu()
-    {
-        menuOpen = !menuOpen;
-    }
-
-    private void CloseMenu()
-    {
-        menuOpen = false;
-    }
-}

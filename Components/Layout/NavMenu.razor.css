@@ -120,8 +120,22 @@
         margin-top: 1rem;
     }
 
-    .main-navigation.menu-open {
+    .menu-toggle-checkbox:checked~.main-navigation {
         display: flex;
+    }
+
+    /* Hide the checkbox visually, but keep it reachable by keyboard and screen readers */
+    .menu-toggle-checkbox {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+
+    /* Show the focus outline on the hamburger when the checkbox has keyboard focus */
+    .menu-toggle-checkbox:focus-visible~.brand-row .menu-toggle {
+        outline: 3px solid var(--color-accent1);
+        outline-offset: 2px;
     }
 
     .main-navigation ::deep .nav-link {
