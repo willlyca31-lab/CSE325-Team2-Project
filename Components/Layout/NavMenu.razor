@@ -1,68 +1,98 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">Novel Gatherings</a>
+﻿<div class="navigation-container">
+
+    <div class="brand-row">
+        <a class="site-brand" href="">
+            <svg class="brand-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M12 7C9 4 5 4 2 5v15c4-1 7-1 10 2
+                        3-3 6-3 10-2V5c-3-1-7-1-10 2Z" />
+                <path d="M12 7v15" />
+            </svg>
+            Novel Gatherings
+        </a>
+
+        <button type="button"
+                class="menu-toggle"
+                aria-label="Toggle navigation menu"
+                aria-expanded="@(menuOpen ? "true" : "false")"
+                aria-controls="main-navigation"
+                @onclick="ToggleMenu">
+            <span aria-hidden="true">☰</span>
+        </button>
     </div>
-</div>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+    <nav id="main-navigation"
+         class="main-navigation @(menuOpen ? "menu-open" : "")"
+         aria-label="Main navigation">
 
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="nav flex-column">
+        <NavLink class="nav-link" href=""
+                 Match="NavLinkMatch.All"
+                 @onclick="CloseMenu">
+            Home
+        </NavLink>
 
-        @* Main navigation *@
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span>
-                Home
-            </NavLink>
-        </div>
+        <NavLink class="nav-link" href="books"
+                 @onclick="CloseMenu">
+            Books
+        </NavLink>
 
-        @* Books page *@
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="books">
-                <span class="bi bi-book-fill" aria-hidden="true"></span>
-                Books
-            </NavLink>
-        </div>
+        <NavLink class="nav-link" href="memberships"
+                 @onclick="CloseMenu">
+            Membership List
+        </NavLink>
 
-        @* Membership list page *@
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="memberships">
-                <span class="bi bi-people-fill" aria-hidden="true"></span>
-                Membership List
-            </NavLink>
-        </div>
+        <NavLink class="nav-link" href="hosting"
+                 @onclick="CloseMenu">
+            Hosting Schedule
+        </NavLink>
 
-        @* Hosting page *@
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="hosting">
-                <span class="bi bi-calendar-check-fill" aria-hidden="true"></span>
-                Hosting Schedule
-            </NavLink>
-        </div>
-
-        @* Authentication navigation *@
         <AuthorizeView>
             <Authorized>
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="Account/Manage">
-                        <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> Profile
-                    </NavLink>
-                </div>
 
-                <div class="nav-item px-3">
-                    <form action="Account/Logout" method="post">
-                        <AntiforgeryToken />
-                        <input type="hidden" name="ReturnUrl" value="Account/Login" />
-                        <button type="submit" class="nav-link">
-                            <span class="bi bi-arrow-bar-left-nav-menu" aria-hidden="true"></span>
-                            Logout
-                        </button>
-                    </form>
-                </div>
-            </Authorized>            
+                <NavLink class="nav-link" href="Account/Manage"
+                         @onclick="CloseMenu">
+                    Profile
+                </NavLink>
+
+                <form class="logout-form"
+                      action="Account/Logout"
+                      method="post">
+
+                    <AntiforgeryToken />
+
+                    <input type="hidden"
+                           name="ReturnUrl"
+                           value="Account/Login" />
+
+                    <button type="submit" class="nav-link">
+                        Logout
+                    </button>
+
+                </form>
+
+            </Authorized>
         </AuthorizeView>
 
     </nav>
 </div>
 
+@code {
+    private bool menuOpen = false;
+
+    private void ToggleMenu()
+    {
+        menuOpen = !menuOpen;
+    }
+
+    private void CloseMenu()
+    {
+        menuOpen = false;
+    }
+}

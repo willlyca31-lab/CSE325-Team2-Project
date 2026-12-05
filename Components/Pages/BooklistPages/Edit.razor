@@ -5,54 +5,110 @@
 @inject IDbContextFactory<ApplicationDbContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Edit</PageTitle>
+<PageTitle>Edit Book</PageTitle>
 
-<h1>Edit</h1>
+<a href="/books" class="btn btn-primary mb-3">
+    &larr; Back to Books
+</a>
 
-<h2>Book</h2>
-<hr />
-@if (Book is null)
-{
-    <p><em>Loading...</em></p>
-}
-else
-{
-    <div class="row">
-        <div class="col-md-4">
-            <EditForm method="post" Model="Book" OnValidSubmit="UpdateBook" FormName="edit" Enhance>
-                <DataAnnotationsValidator />
-                <ValidationSummary role="alert" />
-                <input type="hidden" name="Book.Id" value="@Book.Id" />
-                <div class="mb-3">
-                    <label for="title" class="form-label">Title (required):</label>
-                    <InputText id="title" @bind-Value="Book.Title" class="form-control" aria-required="true" />
-                    <ValidationMessage For="() => Book.Title" class="text-danger" />
-                </div>
-                <div class="mb-3">
-                    <label for="author" class="form-label">Author (required):</label>
-                    <InputText id="author" @bind-Value="Book.Author" class="form-control" aria-required="true" />
-                    <ValidationMessage For="() => Book.Author" class="text-danger" />
-                </div>
-                <div class="mb-3">
-                    <label for="publishyear" class="form-label">Year Published:</label>
-                    <InputNumber id="publishyear" @bind-Value="Book.PublishYear" class="form-control" />
-                    <ValidationMessage For="() => Book.PublishYear" class="text-danger" />
-                </div>
-                <div class="mb-3">
-                    <label for="genre" class="form-label">Genre:</label>
-                    <InputText id="genre" @bind-Value="Book.Genre" class="form-control" />
-                    <ValidationMessage For="() => Book.Genre" class="text-danger" />
-                </div>
-                
-                <button type="submit" class="btn btn-primary">Save Changes</button>
-            </EditForm>
-        </div>
+<section class="form-panel">
+
+    <div class="form-heading">
+        <h1>Edit Book</h1>
+        <p>Update the information for this book.</p>
     </div>
-}
 
-<div>
-    <a href="/books">Back to List</a>
-</div>
+    @if (Book is null)
+    {
+        <p class="text-center"><em>Loading...</em></p>
+    }
+    else
+    {
+        <EditForm method="post"
+                  Model="Book"
+                  OnValidSubmit="UpdateBook"
+                  FormName="edit"
+                  Enhance>
+
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert" />
+
+            <input type="hidden" name="Book.Id" value="@Book.Id" />
+
+            @* Book title *@
+            <div class="form-field">
+                <label for="title" class="form-label">
+                    Title <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
+                <InputText id="title"
+                           @bind-Value="Book.Title"
+                           class="form-control"
+                           aria-required="true" />
+
+                <ValidationMessage For="() => Book.Title" />
+            </div>
+
+            @* Author *@
+            <div class="form-field">
+                <label for="author" class="form-label">
+                    Author <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
+                <InputText id="author"
+                           @bind-Value="Book.Author"
+                           class="form-control"
+                           aria-required="true" />
+
+                <ValidationMessage For="() => Book.Author" />
+            </div>
+
+            @* Year published *@
+            <div class="form-field">
+                <label for="publishyear" class="form-label">
+                    Year Published
+                </label>
+
+                <InputNumber id="publishyear"
+                             @bind-Value="Book.PublishYear"
+                             class="form-control" />
+
+                <ValidationMessage For="() => Book.PublishYear" />
+            </div>
+
+            @* Genre *@
+            <div class="form-field">
+                <label for="genre" class="form-label">
+                    Genre
+                </label>
+
+                <InputText id="genre"
+                           @bind-Value="Book.Genre"
+                           class="form-control" />
+
+                <ValidationMessage For="() => Book.Genre" />
+            </div>
+
+            <p class="form-text">
+                <span class="form-required">*</span> Required fields
+            </p>
+
+            @* Action buttons *@
+            <div class="form-actions">
+                <button type="submit" class="btn btn-secondary">
+                    Save Changes
+                </button>
+
+                <a href="@($"/books/details?id={Book.Id}")"
+                   class="btn btn-danger">
+                    Cancel
+                </a>
+            </div>
+
+        </EditForm>
+    }
+
+</section>
 
 @code {
     [SupplyParameterFromQuery]
@@ -100,7 +156,7 @@ else
             }
         }
 
-        NavigationManager.NavigateTo("/books");
+        NavigationManager.NavigateTo($"/books/details?id={Book!.Id}");
     }
 
     private bool BookExists(int id)

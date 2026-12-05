@@ -7,46 +7,100 @@
 @inject IDbContextFactory<ApplicationDbContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Recommend a book</PageTitle>
+<PageTitle>Recommend a Book</PageTitle>
 
-<h1>Recommend a book to add to the list</h1>
+<a href="/books" class="btn btn-primary mb-3">
+    &larr; Back to Books
+</a>
 
-<h2>Book</h2>
+<section class="form-panel">
 
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <EditForm method="post" Model="Book" OnValidSubmit="AddBook" FormName="create" Enhance>
-            <DataAnnotationsValidator />
-            <ValidationSummary class="text-danger" role="alert" />
-            <div class="mb-3">
-                <label for="title" class="form-label">Title (required):</label>
-                <InputText id="title" @bind-Value="Book.Title" class="form-control" aria-required="true" />
-                <ValidationMessage For="() => Book.Title" class="text-danger" />
-            </div>
-            <div class="mb-3">
-                <label for="author" class="form-label">Author (required):</label>
-                <InputText id="author" @bind-Value="Book.Author" class="form-control" aria-required="true" />
-                <ValidationMessage For="() => Book.Author" class="text-danger" />
-            </div>
-            <div class="mb-3">
-                <label for="publishyear" class="form-label">Year Published:</label>
-                <InputNumber id="publishyear" @bind-Value="Book.PublishYear" class="form-control" />
-                <ValidationMessage For="() => Book.PublishYear" class="text-danger" />
-            </div>
-            <div class="mb-3">
-                <label for="genre" class="form-label">Genre:</label>
-                <InputText id="genre" @bind-Value="Book.Genre" class="form-control" />
-                <ValidationMessage For="() => Book.Genre" class="text-danger" />
-            </div>
-            <button type="submit" class="btn btn-primary">Submit Recommendation</button>
-        </EditForm>
+    <div class="form-heading">
+        <h1>Recommend a Book</h1>
+        <p>Share a book you'd love to read with Novel Gatherings.</p>
     </div>
-</div>
 
-<div>
-    <a href="/books">Back to List</a>
-</div>
+    <EditForm method="post"
+              Model="Book"
+              OnValidSubmit="AddBook"
+              FormName="create"
+              Enhance>
+
+        <DataAnnotationsValidator />
+        <ValidationSummary class="text-danger" role="alert" />
+
+        @* Book title *@
+        <div class="form-field">
+            <label for="title" class="form-label">
+                Title <span class="form-required" aria-hidden="true">*</span>
+            </label>
+
+            <InputText id="title"
+                       @bind-Value="Book.Title"
+                       class="form-control"
+                       aria-required="true" />
+
+            <ValidationMessage For="() => Book.Title" />
+        </div>
+
+        @* Author *@
+        <div class="form-field">
+            <label for="author" class="form-label">
+                Author <span class="form-required" aria-hidden="true">*</span>
+            </label>
+
+            <InputText id="author"
+                       @bind-Value="Book.Author"
+                       class="form-control"
+                       aria-required="true" />
+
+            <ValidationMessage For="() => Book.Author" />
+        </div>
+
+        @* Year published *@
+        <div class="form-field">
+            <label for="publishyear" class="form-label">
+                Year Published
+            </label>
+
+            <InputNumber id="publishyear"
+                         @bind-Value="Book.PublishYear"
+                         class="form-control" />
+
+            <ValidationMessage For="() => Book.PublishYear" />
+        </div>
+
+        @* Genre *@
+        <div class="form-field">
+            <label for="genre" class="form-label">
+                Genre
+            </label>
+
+            <InputText id="genre"
+                       @bind-Value="Book.Genre"
+                       class="form-control" />
+
+            <ValidationMessage For="() => Book.Genre" />
+        </div>
+
+        <p class="form-text">
+            <span class="form-required">*</span> Required fields
+        </p>
+
+        @* Action buttons *@
+        <div class="form-actions">
+            <button type="submit" class="btn btn-secondary">
+                Submit Recommendation
+            </button>
+
+            <a href="/books" class="btn btn-danger">
+                Cancel
+            </a>
+        </div>
+
+    </EditForm>
+
+</section>
 
 @code {
     [SupplyParameterFromForm]
@@ -63,6 +117,6 @@
         using var context = DbFactory.CreateDbContext();
         context.Books.Add(Book);
         await context.SaveChangesAsync();
-        NavigationManager.NavigateTo("/books");
+        NavigationManager.NavigateTo($"/books/details?id={Book.Id}");
     }
 }

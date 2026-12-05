@@ -11,29 +11,58 @@
 
 <h1>Membership List</h1>
 
-<p>View the members registered in Novel Gatherings.</p>
+<p class="membership-intro">
+    View the members registered in Novel Gatherings.
+</p>
 
-<div class="card mb-3">
-    <div class="card-body">
-        <h5>Club Members</h5>
-        <h2>@members.Count</h2>
-        <span class="text-muted">Registered members</span>
+@* Registered member count *@
+<div class="member-count-card">
+
+    <div class="member-icon-container">
+
+        <svg class="member-icon"
+             xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+
+        </svg>
+
     </div>
+
+    <span class="member-count">@members.Count</span>
+
+    <span class="member-count-label">
+        Registered Members
+    </span>
+
 </div>
 
+@* Membership table *@
 @if (members.Count == 0)
 {
-    <p>No members have registered yet.</p>
+    <p class="text-center">No members have registered yet.</p>
 }
 else
 {
-    <div class="table-responsive">
-        <table class="table table-striped table-hover">
+    <div class="membership-table-container table-responsive">
+
+        <table class="membership-table" aria-label="Registered book club members">
+
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone Number</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone Number</th>
                 </tr>
             </thead>
 
@@ -41,13 +70,19 @@ else
                 @foreach (var member in members)
                 {
                     <tr>
-                        <td>@member.FirstName @member.LastName</td>
+                        <td class="member-name">
+                            @member.FirstName @member.LastName
+                        </td>
+
                         <td>@member.Email</td>
+
                         <td>@(member.PhoneNumber ?? "—")</td>
                     </tr>
                 }
             </tbody>
+
         </table>
+
     </div>
 }
 

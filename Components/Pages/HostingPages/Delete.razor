@@ -15,77 +15,149 @@
 
 <PageTitle>Delete Hosting Registration</PageTitle>
 
-<a href="/hosting" class="btn btn-secondary mb-3">
+<a href="/hosting" class="btn btn-primary mb-3">
     &larr; Back to Hosting Schedule
 </a>
 
-@if (canDelete && hostingSignup is not null)
-{
-    <h1>Delete Meeting - @hostingSignup.HostingDate.ToString("MMMM yyyy")</h1>
-}
-else
-{
-    <h1>Delete Hosting Registration</h1>
-}
+<section class="form-panel">
 
-@if (!string.IsNullOrEmpty(errorMessage))
-{
-    <div class="alert alert-danger">
-        @errorMessage
+    <div class="form-heading">
+        @if (canDelete && hostingSignup is not null)
+        {
+            <h1>@hostingSignup.HostingDate.ToString("MMMM yyyy")</h1>
+        }
+        else
+        {
+            <h1>Delete Hosting Registration</h1>
+        }
+
+        <p>Cancel your hosting registration for this meeting.</p>
     </div>
-}
 
-@if (canDelete && hostingSignup is not null)
-{
-    <div class="card mb-4">
-        <div class="card-body">
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger" role="alert">
+            @errorMessage
+        </div>
+    }
 
-            <h4>Meeting Information</h4>
+    @if (canDelete && hostingSignup is not null)
+    {
+        @* Host information *@
+        <div class="confirmation-info-row">
 
-            <p>
-                <strong>Host:</strong>
-                @hostingSignup.HostUser.FirstName
-                @hostingSignup.HostUser.LastName
-            </p>
+            <svg class="confirmation-icon"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
 
-            <p>
-                <strong>Date:</strong>
-                @hostingSignup.HostingDate.ToString("MMMM d, yyyy")
-            </p>
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
 
-            <h4>Selected Book</h4>
+            </svg>
 
-            <BookCard Book="@hostingSignup.Book" />
+            <div>
+                <strong>Host</strong>
+                <p>
+                    @hostingSignup.HostUser.FirstName
+                    @hostingSignup.HostUser.LastName
+                </p>
+            </div>
 
         </div>
-    </div>
 
-    <div class="alert alert-warning" role="alert">
-        <p>
-            <strong>Are you sure you want to delete your hosting registration?</strong>
-        </p>
-        <p>
-            This action is permanent and cannot be undone.
-        </p>
-        <p class="mb-0">
-            Your hosting registration will be removed,
-            the month will become available for another member to host,
-            and your selected book will return to the available books list.
-        </p>
-    </div>
+        @* Hosting date *@
+        <div class="confirmation-info-row">
 
-    <button type="button"
-            class="btn btn-danger"
-            @onclick="DeleteSignupAsync">
-        Delete Meeting
-    </button>
+            <svg class="confirmation-icon"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
 
-    <a href="@($"/hosting/details?id={Id}")"
-       class="btn btn-secondary">
-        Cancel
-    </a>
-}
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M16 3v4M8 3v4M3 10h18" />
 
+            </svg>
+
+            <div>
+                <strong>Date</strong>
+                <p>@hostingSignup.HostingDate.ToString("MMMM d, yyyy")</p>
+            </div>
+
+        </div>
+
+        @* Selected book *@
+        <div class="confirmation-book">
+            <BookCard Book="@hostingSignup.Book" />
+        </div>
+
+        @* Deletion warning *@
+        <div class="confirmation-warning">
+
+            <div class="confirmation-warning-heading">
+
+                <svg class="confirmation-warning-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M21.73 18 13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                    <path d="M12 9v4" />
+                    <path d="M12 17h.01" />
+
+                </svg>
+
+                <strong>
+                    Are you sure you want to delete your hosting registration?
+                </strong>
+
+            </div>
+
+            <p>
+                This action is permanent and cannot be undone.
+            </p>
+
+            <p>
+                Your hosting registration will be removed,
+                the month will become available for another member to host,
+                and your selected book will return to the available books list.
+            </p>
+
+        </div>
+
+        @* Action buttons *@
+        <div class="form-actions">
+
+            <button type="button"
+                    class="btn btn-danger"
+                    @onclick="DeleteSignupAsync">
+                Delete Meeting
+            </button>
+
+            <a href="@($"/hosting/details?id={Id}")"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </div>
+    }
+
+</section>
 
 @code {
 // Controls whether the current user can delete the hosting registration.

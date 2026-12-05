@@ -1,0 +1,79 @@
+/* ----- Book Details Panel ----- */
+.book-details {
+    max-width: 40rem;
+    margin: 1rem auto 2rem;
+    padding: 2rem;
+    background-color: #fff;
+    border: 1px solid #d8c8b8;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(81, 68, 62, 0.12);
+}
+
+/* ----- Book Title and Author ----- */
+.book-heading {
+    text-align: center;
+    border-bottom: 1px solid #e6ddd1;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.book-heading h1 {
+    color: var(--color-tan-dark);
+    margin: 0 0 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+.book-heading p {
+    font-style: italic;
+    font-size: 1.1rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ----- Book Information ----- */
+.book-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.book-info-row strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.book-info-row p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ----- Information Icons ----- */
+.book-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-sage-dark);
+    flex-shrink: 0;
+}
+
+/* ----- Action Buttons ----- */
+.book-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid #e6ddd1;
+    padding-top: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+/* ----- Mobile Layout ----- */
+@media (max-width: 640.98px) {
+    .book-details {
+        padding: 1.25rem;
+    }
+
+    .book-info-row {
+        gap: 0.75rem;
+    }
+}

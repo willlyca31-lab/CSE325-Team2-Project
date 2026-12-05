@@ -7,54 +7,109 @@
 @using Microsoft.AspNetCore.Components.Authorization
 
 @inject AuthenticationStateProvider AuthenticationStateProvider
-
 @inject HostingSignupService HostingService
 
 <PageTitle>Hosting Details</PageTitle>
-<a href="/hosting" class="btn btn-secondary mb-3">
+
+<a href="/hosting" class="btn btn-primary mb-3">
     &larr; Back to Hosting Schedule
 </a>
 
 @if (hostingSignup is null)
 {
     <h1>Hosting Details</h1>
-    <p>Hosting registration not found.</p>
+    <p class="text-center">Hosting registration not found.</p>
 }
 else
 {
-    <h1>@hostingSignup.HostingDate.ToString("MMMM yyyy") Meeting</h1>
+    <section class="meeting-details">
+        <h1>@hostingSignup.HostingDate.ToString("MMMM yyyy") Meeting</h1>
 
-    <h2>Meeting Information</h2>
-    @* Host information and meeting date *@
-    <p><strong>Host:</strong> @hostingSignup.HostUser.FirstName @hostingSignup.HostUser.LastName</p>
-    <p><strong>Date:</strong> @hostingSignup.HostingDate.ToString("MMMM d, yyyy")</p>
-    <p>
-        <strong>Location:</strong><br />
-        @hostingSignup.HostUser.StreetAddress<br />
-        @hostingSignup.HostUser.City, @hostingSignup.HostUser.State @hostingSignup.HostUser.ZipCode
-    </p>
+        @* Host information *@
+        <div class="meeting-info-row">
+            <svg class="meeting-icon" xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+            </svg>
 
-    <h2>Selected Book</h2>
-    @* BookCard component *@
-    <BookCard Book="@hostingSignup.Book" />
+            <div>
+                <strong>Host</strong>
+                <p>
+                    @hostingSignup.HostUser.FirstName
+                    @hostingSignup.HostUser.LastName
+                </p>
+            </div>
+        </div>
 
-    @* Edit and Delete buttons--restrict to future meetings only, check if logged in user is the host *@
-    @if (hostingSignup.HostUserId == currentUserId &&
-        hostingSignup.HostingDate >= DateOnly.FromDateTime(DateTime.Today))
-    {
-        <a href="@($"/hosting/edit?id={hostingSignup.Id}")" class="btn btn-secondary">
-            Edit Meeting
-        </a>
+        @* Meeting date *@
+        <div class="meeting-info-row">
+            <svg class="meeting-icon" xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M16 3v4M8 3v4M3 10h18" />
+            </svg>
 
-        <a href="@($"/hosting/delete?id={hostingSignup.Id}")" class="btn btn-danger">
-            Delete Meeting
-        </a>
-    }
+            <div>
+                <strong>Date</strong>
+                <p>@hostingSignup.HostingDate.ToString("MMMM d, yyyy")</p>
+            </div>
+        </div>
+
+        @* Meeting location *@
+        <div class="meeting-info-row">
+            <svg class="meeting-icon" xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+            </svg>
+
+            <div>
+                <strong>Location</strong>
+                <p>
+                    @hostingSignup.HostUser.StreetAddress<br />
+                    @hostingSignup.HostUser.City,
+                    @hostingSignup.HostUser.State
+                    @hostingSignup.HostUser.ZipCode
+                </p>
+            </div>
+        </div>
+
+        @* Selected book *@
+        <div class="meeting-book">
+            <BookCard Book="@hostingSignup.Book" />
+        </div>
+
+        @* Edit and Delete buttons--restrict to future meetings only,
+           check if logged in user is the host *@
+        @if (hostingSignup.HostUserId == currentUserId &&
+            hostingSignup.HostingDate >= DateOnly.FromDateTime(DateTime.Today))
+        {
+            <div class="meeting-actions">
+                <a href="@($"/hosting/edit?id={hostingSignup.Id}")"
+                   class="btn btn-secondary">
+                    Edit Meeting
+                </a>
+
+                <a href="@($"/hosting/delete?id={hostingSignup.Id}")"
+                   class="btn btn-danger">
+                    Delete Meeting
+                </a>
+            </div>
+        }
+    </section>
 }
 
 @code
 {
     private string? currentUserId;
+
     [SupplyParameterFromQuery]
     private int? Id { get; set; }
 

@@ -1,0 +1,67 @@
+/* ----- Book Card Link ----- */
+.book-card-link {
+    display: block;
+    height: 100%;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* ----- Book Card ----- */
+.book-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 130px;
+    padding: 1.5rem;
+    background-color: #fff;
+    border: 1px solid #ddd8d4;
+    border-left: 6px solid var(--color-accent2);
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 6px rgba(81, 68, 62, 0.12);
+    text-align: center;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+
+/* ----- Book Title ----- */
+.book-card h3 {
+    font-size: 1.35rem;
+    margin: 0 0 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+/* ----- Book Author ----- */
+.book-card p {
+    font-size: 1rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ----- Hover and Keyboard Focus ----- */
+.book-card-link:hover .book-card,
+.book-card-link:focus-visible .book-card {
+    border-color: var(--color-accent1);
+    box-shadow: 0 4px 12px rgba(81, 68, 62, 0.2);
+    transform: translateY(-3px);
+}
+
+.book-card-link:focus-visible {
+    outline: 3px solid var(--color-sage-dark);
+    outline-offset: 4px;
+    border-radius: 0.5rem;
+}
+
+/* ----- Reduced Motion Accessibility ----- */
+@media (prefers-reduced-motion: reduce) {
+    .book-card {
+        transition: none;
+    }
+
+    .book-card-link:hover .book-card,
+    .book-card-link:focus-visible .book-card {
+        transform: none;
+    }
+}
