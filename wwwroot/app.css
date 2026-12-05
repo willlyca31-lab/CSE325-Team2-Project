@@ -1,14 +1,15 @@
 :root {
-    --color-primary: #51443E;
-    /* walnut brown */
-    --color-accent1: #798B74;
-    /* sage green */
-    --color-accent2: #C68B83;
-    /* dusty rose */
-    --color-accent3: #C6A47e;
-    /* tan */
-    --color-background: #F2F3F4;
-    /* pearl gray */
+    --color-primary: #51443E;      /* walnut brown */
+    --color-accent1: #798B74;       /* sage green */
+    --color-accent2: #C68B83;       /* dusty rose */
+    --color-accent3: #C6A47e;       /* tan */
+    --color-tan-dark: #856342;     /* warm caramel */
+    --color-sage-dark: #53664E;    /* secondary buttons */
+    --color-sage-darker: #465740;  /* secondary button hover */
+    --color-background: #F2F3F4;    /* pearl gray */
+    --color-danger: #9E4545;       /* muted red */
+    --color-danger-dark: #843838;  /* muted red hover */
+    --color-tan-light: #F5EEE5; /* light tan */
     --font-heading: "DM Serif Display", Georgia, serif;
     --font-body: "Nunito Sans", Arial, sans-serif;
 }
@@ -45,7 +46,7 @@ a:focus {
 
 /* Visible keyboard focus everywhere */
 :focus-visible {
-    outline: 3px solid var(--color-accent1);
+    outline: 3px solid var(--color-sage-dark);
     outline-offset: 2px;
 }
 
@@ -62,23 +63,45 @@ a:focus {
     --bs-btn-active-color: #fff;
 }
 
-a,
-.btn-link {
-    color: #006bb7;
+.btn-secondary {
+    --bs-btn-bg: var(--color-sage-dark);
+    --bs-btn-border-color: var(--color-sage-dark);
+    --bs-btn-hover-bg: var(--color-sage-darker);
+    --bs-btn-hover-border-color: var(--color-sage-darker);
+    --bs-btn-active-bg: var(--color-sage-darker);
+    --bs-btn-active-border-color: var(--color-sage-darker);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
 }
 
-.btn-primary {
-    color: #fff;
-    background-color: #1b6ec2;
-    border-color: #1861ac;
+.btn-danger {
+    --bs-btn-bg: var(--color-danger);
+    --bs-btn-border-color: var(--color-danger);
+    --bs-btn-hover-bg: var(--color-danger-dark);
+    --bs-btn-hover-border-color: var(--color-danger-dark);
+    --bs-btn-active-bg: var(--color-danger-dark);
+    --bs-btn-active-border-color: var(--color-danger-dark);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
+}
+
+.btn-link {
+    --bs-btn-color: var(--color-primary);
+    --bs-btn-hover-color: #3d332e;
+    --bs-btn-active-color: #2b2420;
+    color: var(--color-primary);
 }
 
 .btn:focus,
 .btn:active:focus,
 .btn-link.nav-link:focus,
 .form-control:focus,
+.form-select:focus,
 .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white,
+                0 0 0 0.25rem var(--color-sage-dark);
 }
 
 .content {
@@ -131,33 +154,332 @@ h1:focus {
     text-align: start;
 }
 
-/* ----- Landing page ----- */
-.hero {
-    max-width: 1000px;
-    margin: 0 auto 1.5rem;
-    border-radius: 0.75rem;
-    overflow: hidden;
-    /* rounds the image's corners */
-    border-bottom: 6px solid var(--color-accent3);
+/* ----- Book Card Grid ----- */
+.book-card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1.25rem;
+    margin: 1rem 0 2rem;
 }
 
-.hero-image {
-    display: block;
-    /* removes the small gap under inline images */
-    width: 100%;
-    height: auto;
+/* ----- Hosting Card Container ----- */
+.hosting-card-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    max-width: 700px;
+    margin: 1rem auto 2rem;
 }
 
-.next-meeting {
+/* ========================================
+   Shared Form Styles
+   ======================================== */
+
+/* ----- Form Container ----- */
+.form-panel {
     max-width: 40rem;
-    margin: 0 auto 2rem;
-    padding: 1.5rem 2rem;
+    margin: 1rem auto 2rem;
+    padding: 2rem;
     background-color: #fff;
-    border: 6px solid var(--color-accent1);
-    border-radius: 0.5rem;
+    border: 1px solid #d8c8b8;
+    border-radius: 0.75rem;
     box-shadow: 0 2px 8px rgba(81, 68, 62, 0.12);
 }
 
-.next-meeting h2 {
-    margin-top: 0;
+/* ----- Form Heading ----- */
+.form-heading {
+    text-align: center;
+    border-bottom: 1px solid #e6ddd1;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-heading h1 {
+    color: var(--color-tan-dark);
+    margin: 0 0 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.form-heading p {
+    margin: 0;
+}
+
+/* ----- Form Fields ----- */
+.form-field {
+    margin-bottom: 1.25rem;
+}
+
+.form-panel .form-label,
+.auth-panel .form-label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.form-panel .form-control,
+.form-panel .form-select,
+.auth-panel .form-control,
+.auth-panel .form-select {
+    color: var(--color-primary);
+    border: 1px solid #8c837e;
+    border-radius: 0.375rem;
+    padding: 0.75rem;
+}
+
+.form-panel .form-select,
+.auth-panel .form-select {
+    padding-right: 2.25rem;
+}
+
+.form-panel .form-control:focus,
+.form-panel .form-select:focus,
+.auth-panel .form-control:focus,
+.auth-panel .form-select:focus {
+    border-color: var(--color-sage-dark);
+    box-shadow: 0 0 0 0.2rem rgba(83, 102, 78, 0.2);
+}
+
+/* ----- Form Instructions ----- */
+.form-panel .form-text,
+.auth-panel .form-text {
+    color: var(--color-primary);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+/* ----- Validation Messages ----- */
+.form-panel .validation-message,
+.auth-panel .validation-message {
+    color: var(--color-danger);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+/* ----- Form Action Buttons ----- */
+.form-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid #e6ddd1;
+    padding-top: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.form-actions .btn {
+    min-width: 100px;
+    padding: 0.625rem 1.25rem;
+}
+
+.form-required {
+    color: var(--color-danger);
+    font-weight: 600;
+}
+
+/* ----- Mobile Layout ----- */
+@media (max-width: 640.98px) {
+    .form-panel {
+        padding: 1.25rem;
+    }
+}
+
+/* ========================================
+   Shared Confirmation Styles
+   ======================================== */
+
+/* ----- Information Rows ----- */
+.confirmation-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.confirmation-info-row strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.confirmation-info-row p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.confirmation-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-sage-dark);
+    flex-shrink: 0;
+}
+
+/* ----- Selected Book ----- */
+.confirmation-book {
+    border-top: 1px solid #e6ddd1;
+    padding-top: 1.25rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ----- Confirmation Warning ----- */
+.confirmation-warning {
+    background-color: #f9eeee;
+    border: 1px solid var(--color-accent2);
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.confirmation-warning-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: var(--color-danger);
+    margin-bottom: 1rem;
+}
+
+.confirmation-warning-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-danger);
+    flex-shrink: 0;
+}
+
+.confirmation-warning p {
+    margin-bottom: 1rem;
+}
+
+.confirmation-warning p:last-child {
+    margin-bottom: 0;
+}
+
+/* ----- Mobile Layout ----- */
+@media (max-width: 640.98px) {
+    .confirmation-info-row {
+        gap: 0.75rem;
+    }
+
+    .confirmation-warning {
+        padding: 1rem;
+    }
+}
+
+/* ----- Multi-Column Form Fields ----- */
+
+.form-row-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.form-row-address {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+}
+
+/* Stack form fields on smaller screens */
+@media (max-width: 640.98px) {
+    .form-row-two,
+    .form-row-address {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* ========================================
+   Shared Authentication Styles
+   ======================================== */
+
+/* Authentication panels */
+.auth-panel {
+    max-width: 40rem;
+    margin: 2rem auto;
+    background-color: #fff;
+    border: 1px solid #d8c8b8;
+    border-radius: .75rem;
+    box-shadow: 0 2px 8px rgba(81, 68, 62, .12);
+    overflow: hidden;
+}
+
+/* Narrower panel for login */
+.login-panel {
+    max-width: 460px;
+}
+
+/* Authentication branding */
+.auth-header {
+    background-color: var(--color-sage-dark);
+    color: #fff;
+    border-bottom: 5px solid var(--color-accent2);
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+.auth-brand-icon {
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: .75rem;
+}
+
+.auth-header h1 {
+    color: #fff;
+    margin: 0 0 .75rem;
+    font-size: 2rem;
+}
+
+.auth-header p {
+    font-style: italic;
+    font-size: .95rem;
+    margin: 0;
+}
+
+/* Authentication form body */
+.auth-body {
+    padding: 2rem;
+}
+
+/* Authentication buttons */
+.auth-submit {
+    padding: .75rem 1.25rem;
+    font-size: 1.1rem;
+}
+
+/* Authentication footer */
+.auth-footer {
+    border-top: 1px solid #e6ddd1;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    text-align: center;
+}
+
+.auth-footer p {
+    margin-bottom: .75rem;
+}
+
+.auth-footer .btn {
+    padding: .625rem 1.25rem;
+}
+
+/* Remember me checkbox */
+.auth-panel .form-check-input:checked {
+    background-color: var(--color-sage-dark);
+    border-color: var(--color-sage-dark);
+}
+
+/* Responsive authentication panels */
+@media (max-width: 640.98px) {
+    .auth-panel {
+        margin: 1rem auto;
+    }
+
+    .auth-body {
+        padding: 1.25rem;
+    }
+
+    .auth-header {
+        padding: 1.5rem 1rem;
+    }
+
+    .auth-header h1 {
+        font-size: 1.75rem;
+    }
 }

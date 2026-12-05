@@ -4,28 +4,54 @@
 @inject HostingSignupService HostingService
 
 <PageTitle>Novel Gatherings</PageTitle>
+
+<h1 class="landing">Welcome to Novel Gatherings</h1>
+
+<p class="welcome-tagline">
+    Good books. Great conversations. Wonderful company.
+</p>
+
 <div class="hero">
-    <img src="images/books3.webp" alt="a shelf of books" width="1000" height="500" class="hero-image" fetchpriority="high">
+    <img src="images/books.webp"
+         alt="A shelf of books"
+         width="1000"
+         height="500"
+         class="hero-image"
+         fetchpriority="high">
 </div>
-<h1 class="landing">Novel Gatherings</h1>
 
 <section class="next-meeting">
-    <h2>Next meeting</h2>
+    <h2>Our Next Meeting</h2>
 
     @if (nextMeeting is null)
     {
         <p>No meeting is scheduled yet.</p>
-        <a href="hosting/signup" class="btn btn-primary">Sign up to host</a>
+
+        <a href="hosting" class="btn btn-primary">
+            Sign Up to Host
+        </a>
     }
     else
     {
-        <p><strong>@nextMeeting.HostingDate.ToString("dddd, MMMM d, yyyy")</strong></p>
-        <p>Hosted by: @nextMeeting.HostUser.FirstName @nextMeeting.HostUser.LastName</p>
-        <p>
-           This month's book is:
-            <a href="@($"books/details?id={nextMeeting.Book.Id}")"><em>@nextMeeting.Book.Title</em></a>
-            by @nextMeeting.Book.Author
+        <p class="meeting-date">
+            <strong>
+                @nextMeeting.HostingDate.ToString("dddd, MMMM d, yyyy")
+            </strong>
         </p>
+
+        <p>
+            Hosted by: @nextMeeting.HostUser.FirstName
+            @nextMeeting.HostUser.LastName
+        </p>
+
+        <div class="meeting-book">
+            <BookCard Book="@nextMeeting.Book" />
+        </div>
+
+        <a href="@($"hosting/details?id={nextMeeting.Id}")"
+           class="btn btn-primary">
+            View Meeting Details
+        </a>
     }
 </section>
 
@@ -37,6 +63,3 @@
         nextMeeting = await HostingService.GetNextMeetingAsync();
     }
 }
-
-
-

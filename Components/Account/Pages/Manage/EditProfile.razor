@@ -11,111 +11,187 @@
 
 <PageTitle>Edit Profile</PageTitle>
 
-<h3>Edit Profile</h3>
-<StatusMessage />
+<a href="/Account/Manage" class="btn btn-primary mb-3">
+    &larr; Back to Profile
+</a>
 
-<div class="row">
-    <div class="col-xl-6">
-        <EditForm Model="Input" FormName="edit-profile"
-                  OnValidSubmit="OnValidSubmitAsync" method="post">
-            <DataAnnotationsValidator />
+<section class="form-panel">
 
-            <div class="form-floating mb-3">
+    <div class="form-heading">
+        <h1>Edit Profile</h1>
+        <p>Update your personal and contact information.</p>
+    </div>
+
+    <StatusMessage />
+
+    <EditForm Model="Input"
+              FormName="edit-profile"
+              OnValidSubmit="OnValidSubmitAsync"
+              method="post">
+
+        <DataAnnotationsValidator />
+
+        @* First and last name *@
+        <div class="form-row-two">
+
+            <div class="form-field">
+                <label for="Input.FirstName" class="form-label">
+                    First Name
+                    <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
                 <InputText @bind-Value="Input.FirstName"
                            id="Input.FirstName"
                            class="form-control"
-                           placeholder="First name" />
-                <label for="Input.FirstName">First Name</label>
-                <ValidationMessage For="() => Input.FirstName"
-                                   class="text-danger" />
+                           autocomplete="given-name"
+                           placeholder="First name"
+                           aria-required="true" />
+
+                <ValidationMessage For="() => Input.FirstName" />
             </div>
 
-            <div class="form-floating mb-3">
+            <div class="form-field">
+                <label for="Input.LastName" class="form-label">
+                    Last Name
+                    <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
                 <InputText @bind-Value="Input.LastName"
                            id="Input.LastName"
                            class="form-control"
-                           placeholder="Last name" />
-                <label for="Input.LastName">Last Name</label>
-                <ValidationMessage For="() => Input.LastName"
-                                   class="text-danger" />
+                           autocomplete="family-name"
+                           placeholder="Last name"
+                           aria-required="true" />
+
+                <ValidationMessage For="() => Input.LastName" />
             </div>
 
-            <div class="form-floating mb-3">
-                <InputText @bind-Value="Input.Email"
-                           id="Input.Email"
-                           type="email"
-                           class="form-control"
-                           autocomplete="email"
-                           placeholder="Email" />
-                <label for="Input.Email">Email</label>
-                <ValidationMessage For="() => Input.Email"
-                                   class="text-danger" />
-            </div>
+        </div>
 
-            <div class="form-floating mb-3">
-                <InputText @bind-Value="Input.PhoneNumber"
-                           id="Input.PhoneNumber"
-                           type="tel"
-                           class="form-control"
-                           autocomplete="tel"
-                           placeholder="Phone number" />
-                <label for="Input.PhoneNumber">Phone Number (Optional)</label>
-                <ValidationMessage For="() => Input.PhoneNumber"
-                                   class="text-danger" />
-            </div>
+        @* Email *@
+        <div class="form-field">
+            <label for="Input.Email" class="form-label">
+                Email
+                <span class="form-required" aria-hidden="true">*</span>
+            </label>
 
-            <div class="form-floating mb-3">
-                <InputText @bind-Value="Input.StreetAddress"
-                           id="Input.StreetAddress"
-                           class="form-control"
-                           placeholder="Street address" />
-                <label for="Input.StreetAddress">Street Address</label>
-                <ValidationMessage For="() => Input.StreetAddress"
-                                   class="text-danger" />
-            </div>
+            <InputText @bind-Value="Input.Email"
+                       id="Input.Email"
+                       type="email"
+                       class="form-control"
+                       autocomplete="email"
+                       placeholder="name@example.com"
+                       aria-required="true" />
 
-            <div class="form-floating mb-3">
+            <ValidationMessage For="() => Input.Email" />
+        </div>
+
+        @* Phone number *@
+        <div class="form-field">
+            <label for="Input.PhoneNumber" class="form-label">
+                Phone Number
+            </label>
+
+            <InputText @bind-Value="Input.PhoneNumber"
+                       id="Input.PhoneNumber"
+                       type="tel"
+                       class="form-control"
+                       autocomplete="tel"
+                       placeholder="(202) 555-0147" />
+
+            <ValidationMessage For="() => Input.PhoneNumber" />
+        </div>
+
+        @* Street address *@
+        <div class="form-field">
+            <label for="Input.StreetAddress" class="form-label">
+                Street Address
+                <span class="form-required" aria-hidden="true">*</span>
+            </label>
+
+            <InputText @bind-Value="Input.StreetAddress"
+                       id="Input.StreetAddress"
+                       class="form-control"
+                       autocomplete="street-address"
+                       placeholder="123 Example Rd"
+                       aria-required="true" />
+
+            <ValidationMessage For="() => Input.StreetAddress" />
+        </div>
+
+        @* City, state, and ZIP code *@
+        <div class="form-row-address">
+
+            <div class="form-field">
+                <label for="Input.City" class="form-label">
+                    City
+                    <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
                 <InputText @bind-Value="Input.City"
                            id="Input.City"
                            class="form-control"
-                           placeholder="City" />
-                <label for="Input.City">City</label>
-                <ValidationMessage For="() => Input.City"
-                                   class="text-danger" />
+                           autocomplete="address-level2"
+                           placeholder="City"
+                           aria-required="true" />
+
+                <ValidationMessage For="() => Input.City" />
             </div>
 
-            <div class="form-floating mb-3">
+            <div class="form-field">
+                <label for="Input.State" class="form-label">
+                    State
+                    <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
                 <InputText @bind-Value="Input.State"
                            id="Input.State"
                            class="form-control"
-                           placeholder="State" />
-                <label for="Input.State">State</label>
-                <ValidationMessage For="() => Input.State"
-                                   class="text-danger" />
+                           autocomplete="address-level1"
+                           placeholder="State"
+                           aria-required="true" />
+
+                <ValidationMessage For="() => Input.State" />
             </div>
 
-            <div class="form-floating mb-3">
+            <div class="form-field">
+                <label for="Input.ZipCode" class="form-label">
+                    ZIP Code
+                    <span class="form-required" aria-hidden="true">*</span>
+                </label>
+
                 <InputText @bind-Value="Input.ZipCode"
                            id="Input.ZipCode"
                            class="form-control"
-                           placeholder="ZIP code" />
-                <label for="Input.ZipCode">ZIP Code</label>
-                <ValidationMessage For="() => Input.ZipCode"
-                                   class="text-danger" />
+                           autocomplete="postal-code"
+                           placeholder="12345"
+                           aria-required="true" />
+
+                <ValidationMessage For="() => Input.ZipCode" />
             </div>
 
-            <div class="d-flex gap-2">
-                <button type="submit" class="btn btn-primary">
-                    Save Changes
-                </button>
-                <a href="/Account/Manage"
-                   class="btn btn-outline-secondary">
-                    Cancel
-                </a>
-            </div>
-        </EditForm>
-    </div>
-</div>
+        </div>
+
+        <p class="form-text">
+            <span class="form-required">*</span> Required fields
+        </p>
+
+        @* Action buttons *@
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-secondary">
+                Save Changes
+            </button>
+
+            <a href="/Account/Manage" class="btn btn-danger">
+                Cancel
+            </a>
+
+        </div>
+
+    </EditForm>
+
+</section>
 
 @code {
     private ApplicationUser? user;

@@ -1,234 +1,248 @@
-/* Booklist page */
-.booklist-page {
-    max-width: 1040px;
-    margin: 0 auto 3rem;
-    padding: 0 1rem;
-    font-family: var(--font-body);
-    color: var(--color-primary);
-}
-
-/* Header */
-.booklist-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 1rem;
-    margin-bottom: 1.5rem;
-    border-bottom: 2px solid var(--color-accent3);
-}
-
-.booklist-eyebrow {
-    margin: 0 0 0.15rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-primary);
-}
-
-.booklist-title {
-    margin: 0;
-    text-align: left;
-    font-family: var(--font-heading);
-    color: var(--color-primary);
-}
-
-/* Override late Bootstrap rules in app.css for the primary CTA */
-.btn.btn-primary.btn-recommend {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    background-color: var(--color-primary);
-    border-color: var(--color-primary);
-    color: #ffffff;
-    font-family: var(--font-body);
-    font-weight: 700;
-    text-decoration: none;
-    padding: 0.55rem 1.05rem;
-    border-radius: 0.45rem;
-    box-shadow: 0 2px 6px rgba(81, 68, 62, 0.14);
-}
-
-.btn.btn-primary.btn-recommend:hover,
-.btn.btn-primary.btn-recommend:focus {
-    background-color: #3d332e;
-    border-color: #3d332e;
-    color: #ffffff;
-}
-
-/* Filter bar */
-.filter-panel {
-    background-color: var(--color-accent2);
-    border-radius: 0.5rem;
-    padding: 0.9rem 1.15rem;
+/* Page introduction */
+.book-list-intro {
+    text-align: center;
     margin-bottom: 2rem;
-    box-shadow: 0 2px 8px rgba(81, 68, 62, 0.08);
 }
 
-.filter-label {
+/* Search and recommendation toolbar */
+.book-list-toolbar {
     display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    max-width: 28rem;
-    margin: 0;
-    font-weight: 700;
-    color: black;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
 }
 
-.filter-input.form-control {
-    background-color: var(--color-background);
-    border-color: #cfc6ba;
+.book-search {
+    width: 100%;
+    max-width: 320px;
+}
+
+.book-search .form-label {
+    font-weight: 600;
+    margin-bottom: .5rem;
+}
+
+.search-input-wrapper {
+    position: relative;
+}
+
+.search-icon {
+    position: absolute;
+    left: .75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--color-sage-dark);
+    pointer-events: none;
+}
+
+.book-search .form-control {
     color: var(--color-primary);
+    border: 1px solid #8c837e;
+    border-radius: .375rem;
+    padding: .75rem .75rem .75rem 2.5rem;
 }
 
-.filter-input.form-control:focus {
-    background-color: #ffffff;
-    border-color: var(--color-accent1);
-    box-shadow: 0 0 0 0.2rem rgba(121, 139, 116, 0.25);
+.book-search .form-control:focus {
+    border-color: var(--color-sage-dark);
+    box-shadow: 0 0 0 .2rem rgba(83, 102, 78, .2);
 }
 
-/* Sections */
-.book-section {
-    margin-bottom: 2.25rem;
-}
-
-.section-header {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    margin-bottom: 0.75rem;
-}
-
-.section-header h2 {
-    margin: 0;
-    font-family: var(--font-heading);
-    color: var(--color-primary);
-}
-
-.section-tag {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-}
-
-.section-tag--available {
-    background-color: rgba(121, 139, 116, 0.2);
-    color: var(--color-primary);
-    border: 1px solid var(--color-accent1);
-}
-
-.section-tag--selected {
-    background-color: rgba(198, 164, 126, 0.25);
-    color: var(--color-primary);
-    border: 1px solid var(--color-accent3);
-}
-
-/* QuickGrid card & table */
-.grid-card {
-    background-color: #ffffff;
-    border: 1px solid #d8d1c7;
-    border-radius: 0.5rem;
-    box-shadow: 0 2px 8px rgba(81, 68, 62, 0.08);
-    overflow-x: auto;
-    margin-bottom: 0.65rem;
-}
-
-::deep .book-grid.table {
-    margin-bottom: 0;
-    color: var(--color-primary);
-}
-
-::deep .book-grid thead th {
-    background-color: #b0beac;
-    color: black;
-    font-family: var(--font-body);
-    font-size: 0.82rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    border-bottom: 2px solid var(--color-accent1);
-    padding: 0.75rem 0.9rem;
-}
-
-::deep .book-grid tbody td {
-    padding: 0.72rem 0.9rem;
-    vertical-align: middle;
-    border-color: #e6e1d8;
-}
-
-::deep .book-grid tbody tr:nth-child(even) td {
-    background-color: rgba(242, 243, 244, 0.45);
-}
-
-::deep .book-grid tbody tr:hover td {
-    background-color: rgba(121, 139, 116, 0.12);
-}
-
-/* Row action links */
-.action-group {
+/* Recommend a Book button */
+.recommend-button {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    white-space: nowrap;
+    justify-content: center;
+    gap: .5rem;
+    padding: .75rem 1.25rem;
 }
 
-.row-link {
+.recommend-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Book list sections */
+.book-list-section {
+    margin-bottom: 2.5rem;
+}
+
+.book-list-section h2 {
+    color: var(--color-tan-dark);
+    margin-bottom: 1rem;
+}
+
+/* Table panels */
+.book-table-panel {
+    background-color: #fff;
+    border: 1px solid #d8c8b8;
+    border-radius: .75rem;
+    box-shadow: 0 2px 8px rgba(81, 68, 62, .12);
+    overflow: hidden;
+}
+
+.book-table-scroll {
+    overflow-x: auto;
+}
+
+/* QuickGrid table */
+/* Using ::deep allows us to access generated elements without affecting other tables in the app */
+.book-table-scroll ::deep .book-table {
+    width: 100%;
+    min-width: 700px;
+    margin: 0;
+    border-collapse: collapse;
     color: var(--color-primary);
+}
+
+/* Table headings */
+.book-table-scroll ::deep .book-table thead {
+    background-color: var(--color-sage-dark);
+    color: #fff;
+}
+
+.book-table-scroll ::deep .book-table th {
+    padding: 1rem .75rem;
+    text-align: left;
     font-weight: 600;
+    color: #fff;
+}
+
+/* QuickGrid sorting buttons */
+.book-table-scroll ::deep .col-title {
+    color: #fff;
+    font-weight: 600;
+}
+
+.book-table-scroll ::deep button.col-title:hover {
     text-decoration: underline;
-    text-underline-offset: 0.15em;
 }
 
-.row-link:hover,
-.row-link:focus {
-    color: var(--color-accent1);
-    text-decoration-thickness: 2px;
+.book-table-scroll ::deep .sort-indicator {
+    filter: brightness(0) invert(1);
 }
 
-.row-link--delete {
-    color: #8f463e;
+.book-table-scroll ::deep .col-title:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
 }
 
-.row-link--delete:hover,
-.row-link--delete:focus {
-    color: var(--color-accent2);
+/* Table rows */
+.book-table-scroll ::deep .book-table td {
+    padding: .875rem .75rem;
+    border-bottom: 1px solid #e6ddd1;
+    vertical-align: middle;
+    color: var(--color-primary);
 }
 
-.row-sep {
-    color: var(--color-accent3);
+/* Hide empty pagination rows */
+.book-table-scroll ::deep tbody tr:has(> td:empty):not(:has(> td:not(:empty))) {
+    display: none;
 }
 
-/* Paginator */
-::deep .pagination {
+.book-table-scroll ::deep .book-table tbody tr:nth-child(odd) {
+    background-color: #fff;
+}
+
+.book-table-scroll ::deep .book-table tbody tr:nth-child(even) {
+    background-color: #f9eeee;
+}
+
+/* Consistent column widths across both tables */
+.book-table-scroll ::deep .book-table th:nth-child(1) {
+    width: 30%;
+}
+
+.book-table-scroll ::deep .book-table th:nth-child(2) {
+    width: 23%;
+}
+
+.book-table-scroll ::deep .book-table th:nth-child(3) {
+    width: 9%;
+}
+
+.book-table-scroll ::deep .book-table th:nth-child(4) {
+    width: 15%;
+}
+
+.book-table-scroll ::deep .book-table th:nth-child(5) {
+    width: 23%;
+}
+
+/* Book titles */
+.book-table-scroll ::deep td.book-title-column {
+    font-weight: 600;
+}
+
+/* Action links */
+.book-row-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
-    gap: 0.4rem;
+    gap: .75rem;
+}
+
+.book-row-actions a {
+    font-size: .9rem;
+}
+
+.book-row-actions .book-delete-link {
+    color: var(--color-danger);
+}
+
+.book-row-actions .book-delete-link:hover {
+    color: var(--color-danger-dark);
+}
+
+/* Pagination */
+.book-pagination {
+    padding: .75rem 1rem;
+    background-color: var(--color-tan-light);
+    border-top: 1px solid var(--color-accent2);
+}
+
+.book-pagination ::deep .paginator {
+    border: none;
+    margin: 0;
+    padding: 0;
     color: var(--color-primary);
-    font-size: 0.9rem;
+    flex-wrap: wrap;
+    gap: .5rem;
 }
 
-::deep .pagination button {
-    background-color: #ffffff;
-    color: var(--color-primary);
-    border: 1px solid var(--color-accent3);
-    border-radius: 0.35rem;
-    padding: 0.3rem 0.65rem;
-    font-weight: 600;
+.book-pagination ::deep button {
+    color: var(--color-sage-dark);
 }
 
-::deep .pagination button:hover:not(:disabled) {
-    background-color: var(--color-accent1);
-    border-color: var(--color-accent1);
-    color: #ffffff;
+.book-pagination ::deep button:disabled {
+    opacity: .4;
 }
 
-::deep .pagination button:disabled {
-    opacity: 0.45;
+/* Responsive layout */
+@media (max-width: 640.98px) {
+    .book-list-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .book-search {
+        max-width: none;
+    }
+
+    .recommend-button {
+        align-self: flex-start;
+    }
+
+    .book-table-scroll ::deep .book-table th,
+    .book-table-scroll ::deep .book-table td {
+        padding: .75rem;
+    }
+
+    .book-pagination {
+        padding: .75rem;
+    }
 }

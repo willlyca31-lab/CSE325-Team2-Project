@@ -1,0 +1,69 @@
+/* ----- Meeting Details Panel ----- */
+.meeting-details {
+    max-width: 40rem;
+    margin: 1rem auto 2rem;
+    padding: 2rem;
+    background-color: #fff;
+    border: 1px solid #d8c8b8;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(81, 68, 62, 0.12);
+}
+
+.meeting-details h1 {
+    color: var(--color-tan-dark);
+    margin: 0 0 1.75rem;
+    text-align: center;
+}
+
+/* ----- Meeting Information ----- */
+.meeting-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.meeting-info-row strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.meeting-info-row p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ----- Information Icons ----- */
+.meeting-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-sage-dark);
+    flex-shrink: 0;
+}
+
+/* ----- Selected Book ----- */
+.meeting-book {
+    border-top: 1px solid #e6ddd1;
+    padding-top: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+/* ----- Action Buttons ----- */
+.meeting-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* ----- Mobile Layout ----- */
+@media (max-width: 640.98px) {
+    .meeting-details {
+        padding: 1.25rem;
+    }
+
+    .meeting-info-row {
+        gap: 0.75rem;
+    }
+}

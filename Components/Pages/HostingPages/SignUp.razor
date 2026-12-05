@@ -16,99 +16,111 @@
 
 <PageTitle>Hosting Sign Up</PageTitle>
 
-<a href="/hosting" class="btn btn-secondary mb-3">
+<a href="/hosting" class="btn btn-primary mb-3">
     &larr; Back to Hosting Schedule
 </a>
 
-@if (canSignUp)
-{
-    <h1>Sign Up to Host - @monthStart.ToString("MMMM yyyy")</h1>
-}
-else
-{
-    <h1>Hosting Sign Up</h1>
-}
+<section class="form-panel">
 
-<p>Sign up to host an upcoming Novel Gatherings meeting.</p>
+    <div class="form-heading">
+        @if (canSignUp)
+        {
+            <h1>@monthStart.ToString("MMMM yyyy")</h1>
+        }
+        else
+        {
+            <h1>Hosting Sign Up</h1>
+        }
 
-@if (!string.IsNullOrEmpty(errorMessage))
-{
-    <div class="alert alert-danger">
-        @errorMessage
+        <p>Sign up to host an upcoming Novel Gatherings meeting.</p>
     </div>
-}
 
-@if (!canSignUp)
-{
-    <p>Hosting registration is unavailable for this month.</p>
-}
-else if (availableBooks.Count == 0)
-{
-    <div class="alert alert-warning">
-        No books are currently available for hosting.
-    </div>
-}
-else
-{
-    <div class="card mb-4">
-        <div class="card-body">
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger" role="alert">
+            @errorMessage
+        </div>
+    }
 
-            <h4>Register to Host</h4>
+    @if (!canSignUp)
+    {
+        <p class="text-center">
+            Hosting registration is unavailable for this month.
+        </p>
+    }
+    else if (availableBooks.Count == 0)
+    {
+        <div class="alert alert-warning">
+            No books are currently available for hosting.
+        </div>
+    }
+    else
+    {
+        <EditForm Model="formModel"
+                  OnValidSubmit="SubmitSignupAsync">
 
-            <EditForm Model="formModel"
-                      OnValidSubmit="SubmitSignupAsync">
+            <DataAnnotationsValidator />
 
-                <DataAnnotationsValidator />                
-                
-                <div class="mb-3">
-                    <label for="bookId" class="form-label">Select Book</label>
+            @* Book selection *@
+            <div class="form-field">
+                <label for="bookId" class="form-label">
+                    Select Book
+                </label>
 
-                    <InputSelect id="bookId"
-                                class="form-select"
-                                @bind-Value="formModel.BookId">
+                <InputSelect id="bookId"
+                             class="form-select"
+                             @bind-Value="formModel.BookId">
 
-                        <option value="0">Select a book</option>
+                    <option value="0">Select a book</option>
 
-                        @foreach (var book in availableBooks)
-                        {
-                            <option value="@book.Id">
-                                @book.Title — @book.Author
-                            </option>
-                        }
+                    @foreach (var book in availableBooks)
+                    {
+                        <option value="@book.Id">
+                            @book.Title — @book.Author
+                        </option>
+                    }
 
-                    </InputSelect>
+                </InputSelect>
 
-                    <ValidationMessage For="() => formModel.BookId"
-                                    class="text-danger" />
+                <ValidationMessage For="() => formModel.BookId" />
+            </div>
+
+            @* Hosting date *@
+            <div class="form-field">
+                <label for="hostingDate" class="form-label">
+                    Hosting Date
+                </label>
+
+                <InputDate id="hostingDate"
+                           class="form-control"
+                           @bind-Value="formModel.HostingDate"
+                           min="@minDate.ToString("yyyy-MM-dd")"
+                           max="@maxDate.ToString("yyyy-MM-dd")"
+                           ParsingErrorMessage="Please enter a valid hosting date."
+                           aria-describedby="hostingDateHelp" />
+
+                <div id="hostingDateHelp" class="form-text">
+                    Choose a hosting date in @monthStart.ToString("MMMM yyyy").
                 </div>
 
-                <div class="mb-3">
-                    <label for="hostingDate" class="form-label">Hosting Date</label>
+                <ValidationMessage For="() => formModel.HostingDate" />
+            </div>
 
-                    <InputDate id="hostingDate"
-                            class="form-control"
-                            @bind-Value="formModel.HostingDate"
-                            min="@minDate.ToString("yyyy-MM-dd")"
-                            max="@maxDate.ToString("yyyy-MM-dd")"
-                            ParsingErrorMessage="Please enter a valid hosting date." />
-
-                    <ValidationMessage For="() => formModel.HostingDate"
-                                    class="text-danger" />
-                </div>
-
-                <button type="submit" class="btn btn-primary">
+            @* Action buttons *@
+            <div class="form-actions">
+                <button type="submit" class="btn btn-secondary">
                     Sign Up
                 </button>
 
-                <a href="/hosting" class="btn btn-secondary">
+                <a href="/hosting" class="btn btn-danger">
                     Cancel
                 </a>
+            </div>
 
-            </EditForm>
+        </EditForm>
+    }
 
-        </div>
-    </div>
-}
+</section>
 
 
 @code {

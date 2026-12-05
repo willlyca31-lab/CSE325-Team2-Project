@@ -1,0 +1,65 @@
+/* ----- Welcome Heading ----- */
+.landing {
+    margin-bottom: 0.5rem;
+}
+
+.welcome-tagline {
+    text-align: center;
+    font-style: italic;    
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ----- Hero Image ----- */
+.hero {
+    max-width: 1000px;
+    margin: 0 auto 2.5rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 7px 17px var(--color-primary);
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ----- Next Meeting ----- */
+.next-meeting {
+    max-width: 40rem;
+    margin: 0 auto 2rem;
+    padding: 2rem;
+    background-color: #fff;
+    border: 1px solid #d8c8b8;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(81, 68, 62, 0.12);
+    text-align: center;
+}
+
+.next-meeting h2 {
+    color: var(--color-tan-dark);
+    margin: 0 0 1.25rem;
+}
+
+.meeting-date {
+    font-size: 1.1rem;
+}
+
+/* ----- Featured Book ----- */
+.meeting-book {
+    border-top: 1px solid #e6ddd1;
+    padding-top: 1.25rem;
+    margin: 1.25rem 0 1.5rem;
+}
+
+/* ----- Mobile Layout ----- */
+@media (max-width: 640.98px) {
+    .next-meeting {
+        padding: 1.25rem;
+    }
+
+    .welcome-tagline {
+        font-size: 1rem;
+    }
+}

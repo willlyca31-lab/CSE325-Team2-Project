@@ -2,7 +2,7 @@
 
 @*Card will be a link to either the sign up page or the details page depending on if someone is signed up to host*@
 <a href="@Url" class="hosting-card-link">
-    <div class="hosting-card">
+    <div class="hosting-card @(HostingSignup is null ? "available" : "reserved")">
         <h3>@Month.ToString("MMMM yyyy")</h3>
 
         @if (HostingSignup is not null)
