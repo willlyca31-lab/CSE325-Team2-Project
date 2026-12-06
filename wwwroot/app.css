@@ -483,3 +483,27 @@ h1:focus {
         font-size: 1.75rem;
     }
 }
+
+/* ----- Footer ----- */
+.site-footer {
+    padding: 1.5rem 1rem;
+    background-color: var(--color-sage-dark);
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.site-footer p {
+    margin: 0.25rem 0;
+}
+
+.site-footer a {
+    color: #fff;
+    /* links stay readable on the dark background */
+}
+
+.site-footer a:focus-visible {
+    outline-color: var(--color-accent3);
+    /* tan shows up better than sage on walnut */
+}

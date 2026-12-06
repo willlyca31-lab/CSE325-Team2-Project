@@ -94,6 +94,21 @@
     background-color: var(--color-sage-darker);
 }
 
+/* Hide the checkbox visually, but keep it reachable by keyboard and screen readers */
+.menu-toggle-checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* On wide screens the menu is always visible, so the toggle isn't needed */
+@media (min-width: 641px) {
+    .menu-toggle-checkbox {
+        display: none;
+    }
+}
+
 /* ----- Mobile Navigation ----- */
 @media (max-width: 767.98px) {
     .navigation-container {
@@ -124,13 +139,7 @@
         display: flex;
     }
 
-    /* Hide the checkbox visually, but keep it reachable by keyboard and screen readers */
-    .menu-toggle-checkbox {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        opacity: 0;
-    }
+
 
     /* Show the focus outline on the hamburger when the checkbox has keyboard focus */
     .menu-toggle-checkbox:focus-visible~.brand-row .menu-toggle {

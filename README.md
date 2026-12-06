@@ -110,16 +110,18 @@ PORT	8080
 ASP.NET Core's data protection keys are stored in the database (the DataProtectionKeys table), so logins survive redeploys and the free tier's sleep periods.
 
 Testing:
-Manually tested registration, login, logout, and access to protected pages while logged out
-Tested book create, read, update, delete, search, sort, and pagination
-Tested hosting sign-up, edit, and delete, including the one-host-per-month rule and host-only editing
-Tested account deletion with and without hosting sign-ups and recommended books
-Tested layouts at desktop and phone widths
+- Manually tested registration, login, logout, and access to protected pages while logged out
+- Tested book create, read, update, delete, search, sort, and pagination
+- Tested hosting sign-up, edit, and delete, including the one-host-per-month rule and host-only editing
+- Tested account deletion with and without hosting sign-ups and recommended books
+- Tested layouts at desktop and phone widths
 Page: Lighthouse Performance	Accessibility	Best Practices	SEO	axe issues
-Home					
-Books					
-Hosting Schedule					
-Login	
+- Home					
+- Books					
+- Hosting 				
+- Members
+
+- W3C CSS Validator: 1 error, a false positive. allow-discrete in the .NET template's ReconnectModal.razor.css is valid CSS (CSS Transitions Level 2, supported by current browsers) that the validator doesn't recognize yet. We kept Microsoft's template code unchanged.
 
 Team
 Wilson Cardichon
