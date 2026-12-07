@@ -34,7 +34,7 @@ All pages except Login and Register require you to be logged in.
 Using Novel Gatherings
 Home
 
-The home page shows the club's next meeting: the date, the host, and the book being discussed. Select the book's title to see its details. If no meeting is scheduled yet, you'll see a link to the hosting schedule.
+The home page shows the club's next meeting: the date, the host, and the book being discussed. Select the book's title to see its details. If no meeting is scheduled yet, you'll see a link to the hosting schedule. If a meeting is scheduled, you will see a link to the meeting details page.
 
 Books
 
@@ -62,7 +62,7 @@ To see a meeting's details: select a month that already has a host to see the da
 To change your meeting: on your meeting's details page, select Edit Meeting to choose a different book or a different date within the same month.
 To cancel your meeting: on your meeting's details page, select Delete Meeting. The month becomes available for someone else, and your book returns to the available list.
 
-Each month can have one host. Only the host can edit or cancel a meeting, and past meetings can't be changed.
+Each month can have one host. Only the host can edit or cancel a meeting, and past meetings can't be changed. This means if you go to a meetings detail page for a meeting you are not signed up to host, the edit and delete buttons will not be there.
 
 Profile
 
@@ -120,6 +120,7 @@ Page: Lighthouse Performance	Accessibility	Best Practices	SEO	axe issues
 - Books					
 - Hosting 				
 - Members
+- Profile
 
 - W3C CSS Validator: 1 error, a false positive. allow-discrete in the .NET template's ReconnectModal.razor.css is valid CSS (CSS Transitions Level 2, supported by current browsers) that the validator doesn't recognize yet. We kept Microsoft's template code unchanged.
 
