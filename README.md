@@ -124,6 +124,9 @@ Page: Lighthouse Performance	Accessibility	Best Practices	SEO	axe issues
 
 - W3C CSS Validator: 1 error, a false positive. allow-discrete in the .NET template's ReconnectModal.razor.css is valid CSS (CSS Transitions Level 2, supported by current browsers) that the validator doesn't recognize yet. We kept Microsoft's template code unchanged.
 
+Testing login: gradertest@gmail.com
+password: Gradertest123!
+
 Team
 Wilson Cardichon
 Jessica Kitchen
